@@ -46,6 +46,7 @@ Pengauditan-dan-Asurans-2_Kelas-F_Yaumi-Maghfiroh/
 Repository ini dikelola secara pribadi untuk keperluan dokumentasi dan pembelajaran mata kuliah Pengauditan dan Asurans 2.
 
 **Name:** Yaumi Maghfiroh
+
 **Course:** Pengauditan dan Asurans 2  
 **Class:** F  
 **Semester:** 5  
