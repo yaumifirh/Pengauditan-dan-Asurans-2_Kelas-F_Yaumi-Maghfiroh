@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>Anatomi Kertas Kerja Pemeriksaan (KKP C.100) — Siklus Penjualan & Penagihan</title>
+
+  <!-- Google Fonts: Libre Caslon Text, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces - Charter Theme */
+      --background: #f7f4ec;               /* warm cream paper */
+      --surface-container-low: #fffdf8;    /* bright leaf: figure cards, panels */
+      --surface-container: #ece5d4;        /* deeper cream: secondary buttons, table subheaders */
+      --surface-container-high: #e3dac4;   /* table header band, active tab hover */
+
+      /* Ink */
+      --on-surface: #1c1f26;               /* near-black ink */
+      --on-surface-variant: #4f5360;       /* graphite: captions, secondary text */
+
+      /* Rules & Borders */
+      --outline: #b08d57;                  /* brass: primary rules, badges */
+      --outline-variant: #d9cfb8;          /* pale brass: hairline dividers */
+
+      /* Accents */
+      --primary: #14213d;                  /* deep navy: title band, primary actions */
+      --on-primary: #f7f4ec;               /* cream on navy */
+      --primary-container: #e3e6ee;        /* pale navy wash: selected rows */
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;                /* bottle green: favorable, verified */
+      --tertiary: #8a6a35;                 /* dark brass: small accents */
+      --error: #9b2c2c;                    /* audit misstatement red */
+      --on-error: #f7f4ec;
+      --positive: #2d5a4a;
+      --warning: #b45309;                  /* warning amber */
+      --focus: #14213d;
+
+      /* Data series */
+      --data-1: #14213d;                   /* navy */
+      --data-2: #8a6a35;                   /* dark brass */
+      --data-3: #2d5a4a;                   /* bottle green */
+      --data-4: #5b7aa0;                   /* slate blue */
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Type scale (Dashboard ratio) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --card-shadow: 0 2px 8px rgba(20, 33, 61, 0.04);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+
+    /* Charter Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .title-meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--outline) 80%, var(--on-primary));
+      border: 1px solid var(--outline);
+      padding: 2px 8px;
+      margin-bottom: var(--space-sm);
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      color: var(--on-primary);
+      margin: 0 0 var(--space-xs) 0;
+      line-height: 1.18;
+    }
+    .title-band .lede {
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      font-size: 1.05rem;
+      max-width: 90ch;
+      margin: 0;
+    }
+    .title-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid rgba(217, 207, 184, 0.25);
+    }
+    .stat-pill {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-pill-label {
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--on-primary) 65%, var(--primary));
+      font-family: var(--font-label);
+    }
+    .stat-pill-value {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-primary);
+    }
+    .stat-pill-sub {
+      font-size: 0.75rem;
+      color: color-mix(in srgb, var(--outline) 85%, var(--on-primary));
+    }
+
+    /* Main Container */
+    .page-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs-wrapper {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      box-shadow: var(--card-shadow);
+      margin-bottom: var(--space-lg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      overflow-x: auto;
+    }
+    .nav-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: var(--space-md) var(--space-md);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .nav-tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+    .nav-tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+      background: var(--surface-container-low);
+      font-weight: 700;
+    }
+    .nav-tab-btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    /* Section Headings */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.25;
+    }
+    .section-head-tag {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+    .section-description {
+      color: var(--on-surface-variant);
+      max-width: 85ch;
+      margin: -0.5rem 0 var(--space-lg) 0;
+      font-size: 0.95rem;
+    }
+
+    /* Figure Cards & Leaf Panels */
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+      position: relative;
+    }
+    .figure-card.accent-navy { border-top: 3px solid var(--primary); }
+    .figure-card.accent-brass { border-top: 3px solid var(--outline); }
+    .figure-card.accent-green { border-top: 3px solid var(--secondary); }
+    .figure-card.accent-red { border-top: 3px solid var(--error); }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.85rem;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .figure-delta {
+      font-size: 0.82rem;
+      color: var(--tertiary);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.error { color: var(--error); }
+    .figure-delta.positive { color: var(--secondary); }
+
+    /* Grid Layouts */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(450px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-3col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-4col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Tab Panes */
+    .tab-content-pane {
+      display: none;
+    }
+    .tab-content-pane.active {
+      display: block;
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Working Paper Document Simulator (Authentic Paper Style) */
+    .paper-sheet {
+      background: #ffffff;
+      border: 1px solid #d4cbb3;
+      box-shadow: 0 4px 14px rgba(28, 31, 38, 0.08);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      position: relative;
+    }
+    .paper-sheet-header {
+      border-bottom: 2px solid var(--outline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-md);
+    }
+    .paper-brand h3 {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin: 0 0 4px 0;
+    }
+    .paper-brand p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .paper-index-box {
+      border: 2px solid var(--primary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      text-align: right;
+    }
+    .paper-index-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .paper-index-code {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--error);
+    }
+    .paper-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--hairline);
+      margin-bottom: var(--space-md);
+      font-size: 0.85rem;
+    }
+    .meta-row {
+      display: flex;
+      gap: 6px;
+    }
+    .meta-label {
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      min-width: 110px;
+    }
+    .meta-val {
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* Working Paper Tables */
+    .audit-table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      background: #ffffff;
+    }
+    .audit-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 2px solid var(--outline);
+    }
+    .audit-table th.num, .audit-table td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .audit-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .audit-table tbody tr:hover {
+      background: var(--primary-container);
+    }
+    .audit-table tbody tr.row-total {
+      background: var(--surface-container);
+      font-weight: 700;
+      border-top: 2px solid var(--outline);
+      border-bottom: 3px double var(--outline);
+    }
+
+    /* Tick Mark Badges */
+    .tickmark {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--error);
+      cursor: pointer;
+      padding: 1px 4px;
+      border-radius: var(--rounded);
+      background: rgba(155, 44, 44, 0.08);
+      margin-left: 3px;
+      transition: all var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+    }
+    .tickmark:hover {
+      background: var(--error);
+      color: #ffffff;
+      border-color: var(--error);
+    }
+    .tickmark.active-tick {
+      background: var(--error);
+      color: #ffffff;
+      box-shadow: 0 0 0 2px var(--outline);
+    }
+
+    /* Legend Box */
+    .tick-legend-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-sm);
+      font-size: 0.82rem;
+    }
+    .tick-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .tick-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Forms and Inputs */
+    .form-group {
+      margin-bottom: var(--space-md);
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .form-control {
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .form-control:focus {
+      outline: 2px solid var(--focus);
+      border-color: var(--primary);
+    }
+    .form-range {
+      width: 100%;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+    .input-row-dual {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .input-row-dual .form-control {
+      flex: 1;
+    }
+    .input-row-dual span {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      min-width: 55px;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: all var(--dur-short) var(--ease-out);
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+    .btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: #1e325c;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-outline-brass {
+      background: transparent;
+      color: var(--tertiary);
+      border-color: var(--outline);
+    }
+    .btn-outline-brass:hover {
+      background: var(--surface-container);
+    }
+    .btn-danger {
+      background: var(--error);
+      color: #ffffff;
+    }
+    .btn-danger:hover {
+      background: #7a2323;
+    }
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: transparent;
+      border-radius: var(--rounded);
+    }
+    .tag-navy {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+    .tag-error {
+      border-color: var(--error);
+      color: var(--error);
+      background: rgba(155, 44, 44, 0.08);
+    }
+    .tag-positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: rgba(45, 90, 74, 0.08);
+    }
+    .tag-warning {
+      border-color: var(--warning);
+      color: var(--warning);
+      background: rgba(180, 83, 9, 0.08);
+    }
+
+    /* Direction of Testing Visualizer (Bab 14 Figure 14-4) */
+    .direction-canvas {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .direction-steps-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+      position: relative;
+    }
+    .doc-step-box {
+      flex: 1;
+      min-width: 140px;
+      background: #ffffff;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+      transition: all var(--dur-short) var(--ease-out);
+      position: relative;
+    }
+    .doc-step-box.highlight-vouch {
+      border-color: var(--error);
+      box-shadow: 0 0 0 2px rgba(155, 44, 44, 0.25);
+    }
+    .doc-step-box.highlight-trace {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px rgba(45, 90, 74, 0.25);
+    }
+    .doc-step-icon {
+      margin: 0 auto 6px auto;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+    .doc-step-title {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .doc-step-sub {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .step-arrow-divider {
+      color: var(--outline);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flow-indicator-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      border-left: 4px solid var(--primary);
+      font-size: 0.9rem;
+    }
+    .flow-indicator-banner.vouch-mode {
+      background: rgba(155, 44, 44, 0.08);
+      border-left-color: var(--error);
+    }
+    .flow-indicator-banner.trace-mode {
+      background: rgba(45, 90, 74, 0.08);
+      border-left-color: var(--secondary);
+    }
+
+    /* Anomaly Cards */
+    .anomaly-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 4px solid var(--outline);
+      padding: var(--space-md);
+      transition: all var(--dur-short) var(--ease-out);
+      margin-bottom: var(--space-md);
+    }
+    .anomaly-card:hover {
+      box-shadow: 0 4px 12px rgba(20, 33, 61, 0.06);
+    }
+    .anomaly-card.danger { border-left-color: var(--error); }
+    .anomaly-card.warning { border-left-color: var(--warning); }
+    .anomaly-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-xs);
+    }
+    .anomaly-title {
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .anomaly-details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-xs) var(--space-md);
+      font-size: 0.85rem;
+      margin: var(--space-sm) 0;
+      background: var(--surface-container);
+      padding: 8px 12px;
+      border-radius: var(--rounded);
+    }
+
+    /* Simulation Control Bar */
+    .simulation-control-card {
+      background: var(--surface-container);
+      border: var(--brass-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Auditor Opinion Formal Sheet */
+    .opinion-letter {
+      background: #ffffff;
+      border: var(--hairline);
+      box-shadow: 0 4px 16px rgba(28, 31, 38, 0.06);
+      padding: var(--space-xl) var(--space-xl);
+      margin-top: var(--space-lg);
+      position: relative;
+    }
+    .opinion-letter-header {
+      text-align: center;
+      border-bottom: 2px solid var(--outline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .opinion-letter-header h3 {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      margin: 0 0 4px 0;
+      color: var(--primary);
+    }
+    .opinion-letter-header p {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .opinion-stamp-box {
+      border: 3px double var(--error);
+      padding: var(--space-sm) var(--space-md);
+      display: inline-block;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--error);
+      margin: var(--space-md) 0;
+      letter-spacing: 0.05em;
+    }
+    .opinion-stamp-box.unmodified {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .opinion-stamp-box.qualified {
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    /* Progress bar gauge */
+    .eval-meter-wrap {
+      background: var(--surface-container-high);
+      height: 12px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-xs) 0 var(--space-sm);
+      position: relative;
+    }
+    .eval-meter-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .eval-meter-fill.danger { background: var(--error); }
+    .eval-meter-fill.warning { background: var(--warning); }
+    .eval-meter-fill.success { background: var(--secondary); }
+
+    /* Modal / Drawer for Component Exploration */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 33, 61, 0.5);
+      z-index: 99;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .drawer-overlay.active {
+      display: flex;
+    }
+    .drawer-box {
+      background: #ffffff;
+      border-top: var(--brass-rule-thick);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: var(--space-lg);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+    .drawer-close {
+      position: absolute;
+      top: var(--space-md);
+      right: var(--space-md);
+      background: transparent;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+    }
+
+    /* Callout & Notes */
+    .callout-box {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      font-size: 0.9rem;
+    }
+    .callout-box p:last-child { margin-bottom: 0; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .title-band { padding: var(--space-lg) var(--space-md); }
+      .title-stats-strip { grid-template-columns: 1fr 1fr; }
+      .paper-sheet-header { grid-template-columns: 1fr; }
+      .paper-index-box { text-align: left; }
+      .direction-steps-container { flex-direction: column; }
+      .step-arrow-divider { transform: rotate(90deg); }
+    }
+    @media (max-width: 640px) {
+      .title-stats-strip { grid-template-columns: 1fr; }
+      .nav-tab-btn { padding: 8px 10px; font-size: 0.75rem; }
+      .page-container { padding: var(--space-sm); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-width Deep Navy Title Band (Charter Hallmark) -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-meta-tag">
+        <i data-lucide="shield-check" style="width:14px;height:14px;"></i>
+        SPAP &bull; ISA 315 / 320 / 330 / 500 / 705 &bull; ARENS CH. 14&ndash;15
+      </div>
+      <h1>Anatomi Kertas Kerja Pemeriksaan (KKP Index C.100)</h1>
+      <p class="lede">
+        Visualizer komprehensif struktur KKP Siklus Penjualan dan Penagihan PT Perkasa Tekno Utama. Membedah interkoneksi metodologi Arens 18th Edition: Materialitas SA 320, Sampling Atribut Bab 15, Arah Pengujian (Vouching vs Tracing) Bab 14, Pembuktian Fraud Lapping, hingga Perumusan Opini Audit SA 700/705.
+      </p>
+
+      <div class="title-stats-strip">
+        <div class="stat-pill">
+          <span class="stat-pill-label">Entitas Klien</span>
+          <span class="stat-pill-value">PT Perkasa Tekno Utama</span>
+          <span class="stat-pill-sub">Tahun Buku 31 Des 2023</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-label">KAP Pemeriksa</span>
+          <span class="stat-pill-value">Pradipta, Rasul &amp; Rekan</span>
+          <span class="stat-pill-sub">Lead: Senior External Auditor</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-label">Planning Materiality (PM)</span>
+          <span class="stat-pill-value" id="hdr-pm-val">Rp 750.000.000</span>
+          <span class="stat-pill-sub">5,0% Laba Sebelum Pajak (EBT)</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-label">Total Salah Saji Teridentifikasi</span>
+          <span class="stat-pill-value" style="color:#ff8a8a;">Rp 2.045.000.000</span>
+          <span class="stat-pill-sub">&gt; Tolerable Error (Rp 450M)</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-label">Status AJE Saat Ini</span>
+          <span class="stat-pill-value" id="hdr-opinion-tag" style="color:#ffcc66;">Opini: Menunggu Respon</span>
+          <span class="stat-pill-sub" id="hdr-opinion-sub">Proposed AJE Rp 2,176 M</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Nav Tabs -->
+  <div class="nav-tabs-wrapper">
+    <div style="max-width:1240px; margin:0 auto; padding:0 var(--space-md);">
+      <ul class="nav-tabs" role="tablist">
+        <li>
+          <button class="nav-tab-btn active" onclick="switchMainTab('tab-sheet')" role="tab" id="btn-tab-sheet">
+            <i data-lucide="file-spreadsheet" style="width:16px;height:16px;"></i>
+            1. Lembar Kerja C.100 &amp; Metadata
+          </button>
+        </li>
+        <li>
+          <button class="nav-tab-btn" onclick="switchMainTab('tab-materiality')" role="tab" id="btn-tab-materiality">
+            <i data-lucide="scale" style="width:16px;height:16px;"></i>
+            2. Kerangka Materialitas SA 320
+          </button>
+        </li>
+        <li>
+          <button class="nav-tab-btn" onclick="switchMainTab('tab-sampling')" role="tab" id="btn-tab-sampling">
+            <i data-lucide="pie-chart" style="width:16px;height:16px;"></i>
+            3. Metodologi Sampling Bab 15
+          </button>
+        </li>
+        <li>
+          <button class="nav-tab-btn" onclick="switchMainTab('tab-direction')" role="tab" id="btn-tab-direction">
+            <i data-lucide="arrow-left-right" style="width:16px;height:16px;"></i>
+            4. Matriks Pengujian &amp; Vouching/Tracing
+          </button>
+        </li>
+        <li>
+          <button class="nav-tab-btn" onclick="switchMainTab('tab-anomalies')" role="tab" id="btn-tab-anomalies">
+            <i data-lucide="alert-triangle" style="width:16px;height:16px;"></i>
+            5. Temuan Audit &amp; Fraud Lapping
+          </button>
+        </li>
+        <li>
+          <button class="nav-tab-btn" onclick="switchMainTab('tab-aje-opinion')" role="tab" id="btn-tab-aje-opinion">
+            <i data-lucide="file-signature" style="width:16px;height:16px;"></i>
+            6. Schedule AJE &amp; Opini SA 700/705
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <main class="page-container">
+
+    <!-- ========================================================================= -->
+    <!-- TAB 1: LEMBAR KERJA FISIK C.100 & ANATOMI METADATA                        -->
+    <!-- ========================================================================= -->
+    <section id="tab-sheet" class="tab-content-pane active">
+      <div class="section-head">
+        <div>
+          <span class="section-head-tag">Komponen Anatomi 1 &bull; Index Dokumen &amp; Metadata Pengendalian</span>
+          <h2>Lembar Induk Kertas Kerja Pemeriksaan (KKP Index C.100)</h2>
+        </div>
+        <div>
+          <button class="btn btn-outline-brass btn-sm" onclick="openExplorationModal('anatomy')">
+            <i data-lucide="info" style="width:14px;height:14px;"></i>
+            Bedah 6 Elemen Header KKP
+          </button>
+        </div>
+      </div>
+      <p class="section-description">
+        Kertas Kerja Pemeriksaan (Working Paper) adalah catatan tertulis yang dibuat dan disimpan auditor mengenai prosedur audit yang diterapkan, pengujian yang dilakukan, bukti audit yang diperoleh, serta kesimpulan yang dicapai (ISA 230). Di bawah ini disajikan simulasi lembar kerja asli C.100 PT Perkasa Tekno Utama dengan interaksi simbol audit (tick marks) dan referensi silang.
+      </p>
+
+      <!-- Physical Paper Sheet Simulation -->
+      <div class="paper-sheet">
+        <!-- Sheet Header -->
+        <div class="paper-sheet-header">
+          <div class="paper-brand">
+            <h3>KAP PRADIPTA, RASUL &amp; REKAN</h3>
+            <p>Certified Public Accountants &bull; Licensed Audit Firm Reg. No. KEP-442/KM.1/2019</p>
+            <p style="font-weight:600; color:var(--primary); margin-top:4px;">
+              KERTAS KERJA PEMERIKSAAN (KKP) UTAMA &mdash; SIKLUS PENJUALAN DAN PENAGIHAN
+            </p>
+          </div>
+          <div class="paper-index-box">
+            <div class="paper-index-title">INDEX KKP RESMI</div>
+            <div class="paper-index-code">C.100</div>
+            <div style="font-size:0.75rem; color:var(--on-surface-variant);">Halaman 1 dari 2</div>
+          </div>
+        </div>
+
+        <!-- Working Paper Meta Table -->
+        <div class="paper-meta-grid">
+          <div class="meta-row">
+            <span class="meta-label">Nama Klien:</span>
+            <span class="meta-val">PT Perkasa Tekno Utama</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Tahun Buku:</span>
+            <span class="meta-val">31 Desember 2023</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Akun / Siklus:</span>
+            <span class="meta-val">Piutang Usaha &amp; Penjualan Kredit</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Prepared By / Tgl:</span>
+            <span class="meta-val">Senior External Auditor &bull; 08 Nov 2026</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Reviewed By / Tgl:</span>
+            <span class="meta-val">Audit Partner &bull; 08 Nov 2026</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Standar Rujukan:</span>
+            <span class="meta-val">SPAP, SA/ISA 315, 320, 500, PSAK 72</span>
+          </div>
+        </div>
+
+        <!-- Lead Schedule Table with Tick Marks -->
+        <div class="audit-table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th style="width:70px;">Kode</th>
+                <th>Nama Akun / Deskripsi Kertas Kerja</th>
+                <th class="num" style="width:145px;">Per Klien (TB)<br>31/12/2023</th>
+                <th class="num" style="width:140px;">Usulan AJE (Dr)<br>Rupiah</th>
+                <th class="num" style="width:140px;">Usulan AJE (Cr)<br>Rupiah</th>
+                <th class="num" style="width:150px;">Per Audit (Adj)<br>31/12/2023</th>
+                <th style="width:120px;">Ref / Tick</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-family:var(--font-mono); font-weight:600;">1020-100</td>
+                <td>
+                  <strong>Piutang Usaha (Trade Accounts Receivable)</strong>
+                  <div style="font-size:0.75rem; color:var(--on-surface-variant);">Akun Kontrol Piutang Pelanggan Dagang</div>
+                </td>
+                <td class="num">
+                  18.420.000.000
+                  <span class="tickmark" onclick="explainTick('tb')" title="Tied to General Ledger Trial Balance">tb</span>
+                  <span class="tickmark" onclick="explainTick('py')" title="Agreed to Prior Year Workpaper">py</span>
+                </td>
+                <td class="num">&mdash;</td>
+                <td class="num" style="color:var(--error); font-weight:600;">
+                  2.176.450.000
+                  <span class="tickmark" onclick="explainTick('x')" title="Mathematical Verification">x</span>
+                </td>
+                <td class="num" style="font-weight:700;">
+                  16.243.550.000
+                  <span class="tickmark" onclick="explainTick('c')" title="Confirmed with External Parties">c</span>
+                </td>
+                <td>
+                  <span class="tag tag-navy">C.110</span>
+                  <span class="tickmark" onclick="explainTick('aje')" title="Proposed Audit Adjustment">AJE #1-5</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-family:var(--font-mono); font-weight:600;">1020-200</td>
+                <td>
+                  Cadangan Kerugian Penurunan Nilai Piutang (ECL / CKPN)
+                  <div style="font-size:0.75rem; color:var(--on-surface-variant);">PSAK 71 Evaluasi Kolektibilitas</div>
+                </td>
+                <td class="num">
+                  (920.000.000)
+                  <span class="tickmark" onclick="explainTick('tb')">tb</span>
+                </td>
+                <td class="num">&mdash;</td>
+                <td class="num">&mdash;</td>
+                <td class="num" style="font-weight:700;">
+                  (920.000.000)
+                  <span class="tickmark" onclick="explainTick('x')">x</span>
+                </td>
+                <td><span class="tag">C.120</span></td>
+              </tr>
+              <tr style="background:#faf8f2; font-weight:600;">
+                <td>&mdash;</td>
+                <td><strong>Nilai Bersih Piutang Usaha (Net Realizable Value)</strong></td>
+                <td class="num">17.500.000.000 <span class="tickmark" onclick="explainTick('at')">@</span></td>
+                <td class="num">&mdash;</td>
+                <td class="num">2.176.450.000</td>
+                <td class="num">15.323.550.000 <span class="tickmark" onclick="explainTick('at')">@</span></td>
+                <td><span class="tag tag-positive">Asersi Valuation</span></td>
+              </tr>
+              <tr>
+                <td style="font-family:var(--font-mono); font-weight:600;">4010-100</td>
+                <td>
+                  <strong>Penjualan Kredit (Credit Sales Revenue)</strong>
+                  <div style="font-size:0.75rem; color:var(--on-surface-variant);">Pengakuan Pendapatan Bruto PSAK 72</div>
+                </td>
+                <td class="num">
+                  94.500.000.000
+                  <span class="tickmark" onclick="explainTick('tb')">tb</span>
+                </td>
+                <td class="num" style="color:var(--error); font-weight:600;">
+                  1.195.000.000
+                  <span class="tickmark" onclick="explainTick('v')" title="Vouched to Source Shipping Documents">v</span>
+                </td>
+                <td class="num">&mdash;</td>
+                <td class="num" style="font-weight:700;">
+                  93.305.000.000
+                  <span class="tickmark" onclick="explainTick('t')" title="Traced from Bill of Lading">t</span>
+                </td>
+                <td>
+                  <span class="tag tag-navy">C.130</span>
+                  <span class="tickmark" onclick="explainTick('aje')">AJE #1,2,3</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-family:var(--font-mono); font-weight:600;">2010-200</td>
+                <td>
+                  Utang PPN Keluaran (VAT Output Payable)
+                  <div style="font-size:0.75rem; color:var(--on-surface-variant);">Tarif 11% Faktur Pajak Terkait Penjualan</div>
+                </td>
+                <td class="num">
+                  10.395.000.000
+                  <span class="tickmark" onclick="explainTick('tb')">tb</span>
+                </td>
+                <td class="num" style="color:var(--error); font-weight:600;">
+                  131.450.000
+                  <span class="tickmark" onclick="explainTick('x')">x</span>
+                </td>
+                <td class="num">&mdash;</td>
+                <td class="num" style="font-weight:700;">
+                  10.263.550.000
+                  <span class="tickmark" onclick="explainTick('x')">x</span>
+                </td>
+                <td><span class="tag">M.200</span></td>
+              </tr>
+              <tr>
+                <td style="font-family:var(--font-mono); font-weight:600;">1030-100</td>
+                <td>
+                  Piutang Lain-Lain &mdash; Klaim Ganti Rugi Kasir (Lapping)
+                  <div style="font-size:0.75rem; color:var(--on-surface-variant);">Reklasifikasi Kasus Penyelewengan Kas</div>
+                </td>
+                <td class="num">0 <span class="tickmark" onclick="explainTick('tb')">tb</span></td>
+                <td class="num" style="color:var(--secondary); font-weight:600;">150.000.000</td>
+                <td class="num">&mdash;</td>
+                <td class="num" style="font-weight:700;">150.000.000</td>
+                <td>
+                  <span class="tag tag-navy">C.200</span>
+                  <span class="tickmark" onclick="explainTick('aje')">AJE #4</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-family:var(--font-mono); font-weight:600;">5010-100</td>
+                <td>
+                  Beban Kerugian / Selisih Penyesuaian Audit (GL Discrepancy)
+                  <div style="font-size:0.75rem; color:var(--on-surface-variant);">Koreksi Selisih Subledger Piutang Usaha</div>
+                </td>
+                <td class="num">0 <span class="tickmark" onclick="explainTick('tb')">tb</span></td>
+                <td class="num" style="color:var(--error); font-weight:600;">700.000.000</td>
+                <td class="num">&mdash;</td>
+                <td class="num" style="font-weight:700;">700.000.000</td>
+                <td>
+                  <span class="tag tag-navy">C.100</span>
+                  <span class="tickmark" onclick="explainTick('aje')">AJE #5</span>
+                </td>
+              </tr>
+              <tr class="row-total">
+                <td>&Sigma;</td>
+                <td>TOTAL SALDO PENGAWASAN &amp; USULAN JURNAL AUDIT (AJE)</td>
+                <td class="num">Saldo Buku</td>
+                <td class="num" style="color:var(--error);">2.176.450.000</td>
+                <td class="num" style="color:var(--error);">2.176.450.000</td>
+                <td class="num">Balance Recomputed</td>
+                <td><span class="tickmark" onclick="explainTick('at')">@ OK</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Tick Mark Explanation Box -->
+        <div class="tick-legend-box" id="tick-explanation-display">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>LEGENDA SIMBOL AUDIT (AUDIT TICK MARKS)</strong>
+            <span style="font-size:0.75rem; color:var(--on-surface-variant);">Klik salah satu tickmark di atas untuk melihat pembuktian audit</span>
+          </div>
+          <div class="tick-legend-grid">
+            <div class="tick-legend-item">
+              <span class="tickmark">tb</span>
+              <span><strong>Trial Balance:</strong> Angka ditelusur ke Buku Besar &amp; Neraca Saldo Klien</span>
+            </div>
+            <div class="tick-legend-item">
+              <span class="tickmark">py</span>
+              <span><strong>Prior Year:</strong> Angka dicocokkan dengan KKP tahun buku sebelumnya</span>
+            </div>
+            <div class="tick-legend-item">
+              <span class="tickmark">x</span>
+              <span><strong>Recomputed:</strong> Perkalian &amp; penjumlahan matematis diuji ulang</span>
+            </div>
+            <div class="tick-legend-item">
+              <span class="tickmark">@</span>
+              <span><strong>Footed/Cross-footed:</strong> Penjumlahan vertikal &amp; horizontal diverifikasi</span>
+            </div>
+            <div class="tick-legend-item">
+              <span class="tickmark">c</span>
+              <span><strong>Confirmed:</strong> Diverifikasi langsung dengan surat konfirmasi positif pelanggan</span>
+            </div>
+            <div class="tick-legend-item">
+              <span class="tickmark">v</span>
+              <span><strong>Vouched:</strong> Diuji mundur dari jurnal ke Surat Jalan fisik (Occurrence)</span>
+            </div>
+            <div class="tick-legend-item">
+              <span class="tickmark">t</span>
+              <span><strong>Traced:</strong> Diuji maju dari Surat Jalan ke jurnal penjualan (Completeness)</span>
+            </div>
+            <div class="tick-legend-item">
+              <span class="tickmark">AJE</span>
+              <span><strong>Audit Adjustment:</strong> Disesuaikan via Usulan Jurnal Penyesuaian Audit</span>
+            </div>
+          </div>
+          <div id="dynamic-tick-detail" style="margin-top:var(--space-sm); padding-top:var(--space-xs); border-top:1px dashed var(--outline-variant); font-size:0.85rem; color:var(--primary); font-weight:600;">
+            Status: Menampilkan seluruh legenda standar KKP KAP Pradipta, Rasul &amp; Rekan.
+          </div>
+        </div>
+
+        <!-- Auditor Signatures Block -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-lg); margin-top:var(--space-lg); padding-top:var(--space-md); border-top:1px solid var(--outline-variant); font-size:0.85rem;">
+          <div>
+            <div style="font-size:0.75rem; text-transform:uppercase; color:var(--on-surface-variant); font-weight:600;">Disiapkan Oleh:</div>
+            <div style="font-family:var(--font-headline); font-size:1.1rem; color:var(--primary); margin:6px 0 2px 0;">Senior External Auditor &bull; CPA, CA</div>
+            <div style="color:var(--on-surface-variant);">Engagement Lead &bull; 08 November 2026</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.75rem; text-transform:uppercase; color:var(--on-surface-variant); font-weight:600;">Direviu &amp; Disetujui Oleh:</div>
+            <div style="font-family:var(--font-headline); font-size:1.1rem; color:var(--primary); margin:6px 0 2px 0;">Audit Partner In-Charge &bull; CPA, Ak.</div>
+            <div style="color:var(--on-surface-variant);">Quality Review Partner &bull; 08 November 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Guidance Callout -->
+      <div class="grid-2col">
+        <div class="figure-card">
+          <div class="figure-label">Tujuan Pemeriksaan (Audit Objectives Bab 14)</div>
+          <h3 style="font-family:var(--font-headline); font-size:1.1rem; margin:0 0 var(--space-xs) 0;">Memverifikasi 5 Asersi Kunci Penjualan &amp; Piutang:</h3>
+          <ul style="padding-left:1.2rem; margin:0; font-size:0.88rem; color:var(--on-surface-variant);">
+            <li><strong>Occurrence (Keterjadian):</strong> Penjualan tercatat mencerminkan barang yang benar-benar dikirim kepada pelanggan riil.</li>
+            <li><strong>Completeness (Kelengkapan):</strong> Seluruh barang yang dikirim dari gudang telah dibuatkan faktur dan dicatat pada jurnal.</li>
+            <li><strong>Accuracy (Keakuratan):</strong> Kuantitas barang sesuai surat jalan, harga sesuai daftar terotorisasi, dan perhitungan matematis benar.</li>
+            <li><strong>Cutoff (Pisah Batas):</strong> Transaksi penjualan dicatat pada periode akuntansi yang tepat sesuai prinsip pengalihan kendali PSAK 72.</li>
+            <li><strong>Realizable Value (Penilaian):</strong> Piutang disajikan sebesar nilai realisasi bersih setelah cadangan penurunan nilai (ECL).</li>
+          </ul>
+        </div>
+        <div class="figure-card accent-brass">
+          <div class="figure-label">Korelasi Indeks Kertas Kerja (Audit Trail)</div>
+          <h3 style="font-family:var(--font-headline); font-size:1.1rem; margin:0 0 var(--space-xs) 0;">Struktur Hubungan Hierarki Lembar Kerja:</h3>
+          <p style="font-size:0.88rem; color:var(--on-surface-variant); margin-bottom:8px;">
+            KKP Index <strong>C.100</strong> berfungsi sebagai <em>Lead Schedule</em> (Lembar Utama) yang mengonsolidasikan akun siklus pendapatan. Seluruh detail transaksi diverifikasi pada skedul pendukung (Supporting Schedules):
+          </p>
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:0.82rem;">
+            <div style="display:flex; justify-content:space-between; background:var(--surface-container); padding:4px 8px;">
+              <span><strong>C.110</strong> &mdash; Skedul Daftar Konfirmasi Piutang Usaha</span>
+              <span class="tag">Supporting</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; background:var(--surface-container); padding:4px 8px;">
+              <span><strong>C.120</strong> &mdash; Analisis Aging Piutang &amp; Uji Kecukupan Cadangan ECL</span>
+              <span class="tag">Supporting</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; background:var(--surface-container); padding:4px 8px;">
+              <span><strong>C.130</strong> &mdash; Pengujian Pisah Batas (Sales Cutoff Test) &amp; Vouching</span>
+              <span class="tag">Supporting</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; background:var(--surface-container); padding:4px 8px;">
+              <span><strong>C.200</strong> &mdash; Skedul Pemeriksaan Penerimaan Kas &amp; Uji Lapping</span>
+              <span class="tag">Cross-Ref</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: KERANGKA MATERIALITAS SA 320                                       -->
+    <!-- ========================================================================= -->
+    <section id="tab-materiality" class="tab-content-pane">
+      <div class="section-head">
+        <div>
+          <span class="section-head-tag">Komponen Anatomi 2 &bull; Standar Audit SA 320</span>
+          <h2>Kerangka Ambang Batas Materialitas (Materiality Framework)</h2>
+        </div>
+        <div>
+          <button class="btn btn-outline-brass btn-sm" onclick="resetMaterialityDefault()">
+            <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>
+            Reset Nilai Standar PT Perkasa
+          </button>
+        </div>
+      </div>
+      <p class="section-description">
+        Standar Audit (SA) 320 mengatur tanggung jawab auditor dalam menerapkan konsep materialitas pada tahap perencanaan dan pelaksanaan audit. Materialitas bukan sekadar angka tunggal, melainkan kerangka bertingkat tiga: Materialitas Pelaksanaan (Planning), Materialitas Kinerja (Tolerable Error), dan Batas Sepele (SUM / Trivial Threshold).
+      </p>
+
+      <!-- 3 Headline Materiality Metric Cards -->
+      <div class="grid-4col" style="margin-bottom:var(--space-lg);">
+        <div class="figure-card">
+          <div class="figure-label">Laba Sebelum Pajak (EBT)</div>
+          <div class="figure-value" id="card-ebt-display">Rp 15,00 M</div>
+          <div class="figure-delta">Benchmark Utama Profit-Oriented</div>
+        </div>
+        <div class="figure-card accent-navy">
+          <div class="figure-label">Planning Materiality (PM)</div>
+          <div class="figure-value" id="card-pm-display">Rp 750 Juta</div>
+          <div class="figure-delta">5,0% dari EBT (Batas Laporan Keseluruhan)</div>
+        </div>
+        <div class="figure-card accent-brass">
+          <div class="figure-label">Performance Materiality (TE)</div>
+          <div class="figure-value" id="card-te-display">Rp 450 Juta</div>
+          <div class="figure-delta">60,0% dari PM (Batas Salah Saji Akun/Segmen)</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Trivial Threshold (SUM)</div>
+          <div class="figure-value" id="card-sum-display">Rp 22,5 Juta</div>
+          <div class="figure-delta">5,0% dari TE (Batas Abaikan / Clearly Trivial)</div>
+        </div>
+      </div>
+
+      <!-- Interactive Calculator & Rule Engine -->
+      <div class="grid-2col">
+        <!-- Interactive Controls -->
+        <div class="figure-card">
+          <div class="figure-label" style="display:flex; justify-content:space-between;">
+            <span>Kalkulator Simulasi Parameter Materialitas</span>
+            <span class="tag tag-navy">Live Recalculation</span>
+          </div>
+
+          <div class="form-group" style="margin-top:var(--space-sm);">
+            <label class="form-label" for="inp-ebt">Basis Laba Sebelum Pajak (EBT) Klien</label>
+            <div class="input-row-dual">
+              <input type="range" id="inp-ebt" class="form-range" min="5000000000" max="30000000000" step="500000000" value="15000000000" oninput="handleEbtSlider(this.value)">
+              <span id="ebt-val-text" style="min-width:110px;">15,00 M</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--on-surface-variant); margin-top:2px;">Rentang Rp 5 Miliar &ndash; Rp 30 Miliar</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inp-pm-pct">Persentase Planning Materiality (% dari EBT)</label>
+            <div class="input-row-dual">
+              <input type="range" id="inp-pm-pct" class="form-range" min="3" max="10" step="0.5" value="5" oninput="handlePmSlider(this.value)">
+              <span id="pm-pct-text">5.0%</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--on-surface-variant); margin-top:2px;">Aturan lazim kantor akuntan publik: 5% &ndash; 10% dari EBT entitas komersial</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inp-te-pct">Alokasi Performance Materiality / TE (% dari PM)</label>
+            <div class="input-row-dual">
+              <input type="range" id="inp-te-pct" class="form-range" min="50" max="75" step="5" value="60" oninput="handleTeSlider(this.value)">
+              <span id="te-pct-text">60.0%</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--on-surface-variant); margin-top:2px;">Bab 8 Arens merekomendasikan 50% &ndash; 75% untuk memitigasi risiko agregasi</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inp-sum-pct">Summary of Unadjusted Misstatement (% dari TE)</label>
+            <div class="input-row-dual">
+              <input type="range" id="inp-sum-pct" class="form-range" min="3" max="10" step="1" value="5" oninput="handleSumSlider(this.value)">
+              <span id="sum-pct-text">5.0%</span>
+            </div>
+            <div style="font-size:0.75rem; color:var(--on-surface-variant); margin-top:2px;">SA 450: Ambang batas selisih sepele yang tidak perlu diakumulasi dalam skedul salah saji</div>
+          </div>
+
+          <div class="callout-box" style="margin-top:var(--space-md); font-size:0.82rem;">
+            <strong>Refleksi Standar Arens (Edisi 18 Bab 8):</strong>
+            Penetapan materialitas kinerja di bawah materialitas keseluruhan sangat vital guna mencegah akumulasi salah saji tak terdeteksi di seluruh siklus akuntansi yang secara kumulatif melampaui toleransi pengguna laporan.
+          </div>
+        </div>
+
+        <!-- Misstatement Evaluator & Scenario Testing -->
+        <div class="figure-card">
+          <div class="figure-label">Evaluator &amp; Filter Pengujian Salah Saji (Decision Logic)</div>
+          <h3 style="font-family:var(--font-headline); font-size:1.1rem; margin:0 0 var(--space-xs) 0;">Uji Posisi Nominal Terhadap Ambang Batas:</h3>
+          <p style="font-size:0.85rem; color:var(--on-surface-variant);">
+            Pilih temuan nyata dari audit PT Perkasa Tekno Utama atau masukkan nominal kustom untuk menguji klasifikasi tindakan auditor:
+          </p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:var(--space-md);">
+            <button class="btn btn-secondary btn-sm" onclick="testMisstatementPreset(18000000, 'Selisih Pembulatan Invoice Kecil')">Rp 18 Juta (Trivial)</button>
+            <button class="btn btn-secondary btn-sm" onclick="testMisstatementPreset(35000000, 'INV-8890 Salah Harga')">Rp 35 Juta (INV-8890)</button>
+            <button class="btn btn-secondary btn-sm" onclick="testMisstatementPreset(150000000, 'CR-4102 Kasus Lapping Kas')">Rp 150 Juta (Lapping)</button>
+            <button class="btn btn-secondary btn-sm" onclick="testMisstatementPreset(480000000, 'INV-8912 Premature Cutoff')">Rp 480 Juta (Cutoff)</button>
+            <button class="btn btn-secondary btn-sm" onclick="testMisstatementPreset(680000000, 'INV-8355 Penjualan Fiktif')">Rp 680 Juta (Fiktif)</button>
+            <button class="btn btn-secondary btn-sm" onclick="testMisstatementPreset(700000000, 'Selisih Rekonsiliasi GL')">Rp 700 Juta (Subledger)</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inp-custom-error">Nominal Salah Saji yang Diuji (Rupiah)</label>
+            <input type="number" id="inp-custom-error" class="form-control" value="480000000" oninput="evaluateCustomMisstatement(this.value)">
+          </div>
+
+          <!-- Dynamic Evaluation Result Box -->
+          <div id="eval-result-card" style="background:var(--surface-container); padding:var(--space-md); border-radius:var(--rounded); border-left:4px solid var(--error);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span id="eval-status-badge" class="tag tag-error">Wajib Proposed AJE</span>
+              <span id="eval-ratio-text" style="font-family:var(--font-mono); font-size:0.8rem; font-weight:600;">106,7% dari TE</span>
+            </div>
+            <h4 id="eval-title" style="margin:4px 0; font-family:var(--font-headline); font-size:1.05rem;">Salah Saji Melebihi Tolerable Error (TE)</h4>
+            <div class="eval-meter-wrap">
+              <div id="eval-meter-bar" class="eval-meter-fill danger" style="width: 100%;"></div>
+            </div>
+            <p id="eval-desc" style="font-size:0.85rem; color:var(--on-surface-variant); margin:0;">
+              Salah saji sebesar <strong>Rp 480.000.000</strong> melampaui Performance Materiality (Rp 450 Juta). Auditor WAJIB menerbitkan Usulan Jurnal Penyesuaian Audit (Proposed AJE) dan memperluas pengujian substantif atas transaksi serupa.
+            </p>
+          </div>
+
+          <!-- Standard Rules Table -->
+          <div style="margin-top:var(--space-md); font-size:0.82rem; border-top:1px solid var(--outline-variant); padding-top:var(--space-sm);">
+            <strong>Kriteria Baku Tindakan Auditor Sesuai Standar:</strong>
+            <ul style="padding-left:1.2rem; margin:4px 0 0 0; color:var(--on-surface-variant);">
+              <li><strong>Nilai &le; SUM (Rp 22,5M):</strong> Dianggap sepele (<em>clearly trivial</em>), diabaikan dari kompilasi skedul selisih.</li>
+              <li><strong>SUM &lt; Nilai &le; TE (Rp 450M):</strong> Tidak wajib jurnal penyesuaian individual langsung jika terisolasi, namun WAJIB dicatat pada <em>Summary of Unadjusted Misstatements</em> (SUM Schedule).</li>
+              <li><strong>Nilai &gt; TE (Rp 450M):</strong> Bersifat material pada level segmen, WAJIB diterbitkan Proposed AJE.</li>
+              <li><strong>Akumulasi Selisih Tak Terkoreksi &gt; PM (Rp 750M):</strong> Menghalangi penerbitan Opini Wajar Tanpa Pengecualian!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: METODOLOGI SAMPLING ATRIBUT BAB 15                                  -->
+    <!-- ========================================================================= -->
+    <section id="tab-sampling" class="tab-content-pane">
+      <div class="section-head">
+        <div>
+          <span class="section-head-tag">Komponen Anatomi 3 &bull; Arens 18th Ed. Chapter 15</span>
+          <h2>Metodologi Sampling Atribut Pengujian Pengendalian (TOC)</h2>
+        </div>
+        <div>
+          <button class="btn btn-outline-brass btn-sm" onclick="openExplorationModal('sampling-table')">
+            <i data-lucide="table" style="width:14px;height:14px;"></i>
+            Lihat Tabel 9 Atribut Hillsburg
+          </button>
+        </div>
+      </div>
+      <p class="section-description">
+        Sampling atribut (<em>Attributes Sampling</em>) adalah metode sampling statistik yang digunakan auditor untuk memperkirakan proporsi elemen populasi yang mengandung karakteristik penyimpangan (<em>deviation</em>) dari pengendalian internal yang ditentukan (Arens Bab 15).
+      </p>
+
+      <!-- Sampling Parameter Metric Cards -->
+      <div class="grid-4col" style="margin-bottom:var(--space-lg);">
+        <div class="figure-card">
+          <div class="figure-label">Sampel Transaksi (n)</div>
+          <div class="figure-value" id="card-samp-n">100</div>
+          <div class="figure-delta">Transaksi Faktur Terpilih Acak</div>
+        </div>
+        <div class="figure-card accent-brass">
+          <div class="figure-label">Tolerable Exception Rate (TER)</div>
+          <div class="figure-value" id="card-samp-ter">5,0%</div>
+          <div class="figure-delta">Batas Maksimum Deviasi Diterima</div>
+        </div>
+        <div class="figure-card accent-red">
+          <div class="figure-label">Sample Exception Rate (SER)</div>
+          <div class="figure-value" id="card-samp-ser" style="color:var(--error);">8,0%</div>
+          <div class="figure-delta error">8 Deviasi Ditemukan dalam Sampel</div>
+        </div>
+        <div class="figure-card accent-navy">
+          <div class="figure-label">Kesimpulan Pengendalian</div>
+          <div class="figure-value" id="card-samp-status" style="font-size:1.35rem; color:var(--error);">GAGAL (REJECT)</div>
+          <div class="figure-delta error">Assessed Control Risk = TINGGI</div>
+        </div>
+      </div>
+
+      <!-- Interactive Simulator & Attribute Analysis -->
+      <div class="grid-2col">
+        <!-- Interactive Attributes Sampling Simulator -->
+        <div class="figure-card">
+          <div class="figure-label" style="display:flex; justify-content:space-between;">
+            <span>Simulator Sampling Atribut Statistik &amp; Nonstatistik</span>
+            <span class="tag tag-navy">Binomial / Poisson</span>
+          </div>
+
+          <div class="form-group" style="margin-top:var(--space-sm);">
+            <label class="form-label" for="inp-samp-size">Ukuran Sampel Transaksi (Sample Size / n)</label>
+            <div class="input-row-dual">
+              <input type="range" id="inp-samp-size" class="form-range" min="40" max="150" step="10" value="100" oninput="handleSampSizeSlider(this.value)">
+              <span id="samp-size-text">n = 100</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inp-samp-dev">Jumlah Penyimpangan Pengendalian Ditemukan (Exceptions / k)</label>
+            <div class="input-row-dual">
+              <input type="range" id="inp-samp-dev" class="form-range" min="0" max="15" step="1" value="8" oninput="handleSampDevSlider(this.value)">
+              <span id="samp-dev-text">k = 8</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inp-samp-ter">Tolerable Exception Rate (TER %)</label>
+            <div class="input-row-dual">
+              <input type="range" id="inp-samp-ter" class="form-range" min="3" max="10" step="0.5" value="5" oninput="handleSampTerSlider(this.value)">
+              <span id="samp-ter-text">5.0%</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inp-samp-aro">Acceptable Risk of Overreliance (ARO)</label>
+            <select id="inp-samp-aro" class="form-control" onchange="handleSampAroSelect(this.value)">
+              <option value="5" selected>ARO 5% (Tingkat Keyakinan 95% &mdash; Risiko Rendah / Ketat)</option>
+              <option value="10">ARO 10% (Tingkat Keyakinan 90% &mdash; Risiko Moderat)</option>
+            </select>
+          </div>
+
+          <!-- Dynamic Sampling Computation Display -->
+          <div style="background:var(--surface-container); padding:var(--space-md); border-radius:var(--rounded); margin-top:var(--space-md);">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-sm); font-size:0.85rem; margin-bottom:var(--space-xs);">
+              <div>
+                <span style="color:var(--on-surface-variant);">Sample Exception Rate (SER):</span>
+                <div style="font-family:var(--font-mono); font-size:1.1rem; font-weight:700;" id="calc-ser-val">8.0%</div>
+              </div>
+              <div>
+                <span style="color:var(--on-surface-variant);">Tolerable Exception Rate (TER):</span>
+                <div style="font-family:var(--font-mono); font-size:1.1rem; font-weight:700;" id="calc-ter-val">5.0%</div>
+              </div>
+              <div>
+                <span style="color:var(--on-surface-variant);">Calculated Allowance for Sampling Risk:</span>
+                <div style="font-family:var(--font-mono); font-size:1.0rem; font-weight:600;" id="calc-allowance-val" style="color:var(--error);">-3.0% (Defisit)</div>
+              </div>
+              <div>
+                <span style="color:var(--on-surface-variant);">Computed Upper Exception Rate (CUER):</span>
+                <div style="font-family:var(--font-mono); font-size:1.0rem; font-weight:700; color:var(--error);" id="calc-cuer-val">~13.8%</div>
+              </div>
+            </div>
+            <div id="sampling-decision-box" style="padding:var(--space-xs) var(--space-sm); border-radius:var(--rounded); font-size:0.82rem; margin-top:var(--space-xs); font-weight:600; background:rgba(155,44,44,0.12); color:var(--error);">
+              KESIMPULAN: SER (8.0%) &gt; TER (5.0%). Pengendalian Internal GAGAL memenuhi syarat keandalan!
+            </div>
+          </div>
+        </div>
+
+        <!-- Strategy Implications & Impact on Audit Plan -->
+        <div class="figure-card">
+          <div class="figure-label">Dampak Strategis Terhadap Audit Risk Model (Bab 9 &amp; 13)</div>
+          <h3 style="font-family:var(--font-headline); font-size:1.1rem; margin:0 0 var(--space-xs) 0;">Konsekuensi Kegagalan Uji Pengendalian Siklus Penjualan:</h3>
+
+          <!-- Audit Risk Model Flow -->
+          <div style="background:var(--surface-container-low); border:var(--hairline); padding:var(--space-sm) var(--space-md); margin-bottom:var(--space-md); font-size:0.85rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span><strong>Audit Risk Model:</strong></span>
+              <span style="font-family:var(--font-mono); font-weight:700; color:var(--primary);">PDR = AAR / (IR &times; CR)</span>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.8rem;">
+              <div style="background:var(--surface-container); padding:6px;">
+                <strong>Penetapan Awal (Planning):</strong><br>
+                Assessed Control Risk (CR): Rendah<br>
+                Planned Detection Risk (PDR): Tinggi<br>
+                Substantive Testing: Minimal
+              </div>
+              <div style="background:rgba(155,44,44,0.08); border-left:3px solid var(--error); padding:6px;">
+                <strong>Revisi Pasca Sampling Gagal:</strong><br>
+                Assessed Control Risk (CR): <span style="color:var(--error); font-weight:700;">TINGGI (MAKSIMUM)</span><br>
+                Planned Detection Risk (PDR): <span style="color:var(--primary); font-weight:700;">RENDAH</span><br>
+                Substantive Testing: <span style="color:var(--error); font-weight:700;">DIPERLUAS 100%</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:0.85rem;">
+            <strong>Langkah Auditor yang Wajib Dilakukan (Mandatory Actions):</strong>
+            <ol style="padding-left:1.2rem; margin:6px 0 0 0; color:var(--on-surface-variant); display:flex; flex-direction:column; gap:6px;">
+              <li><strong>Tolak Pengurangan Control Risk:</strong> Auditor tidak boleh mengurangi pengujian substantif atas asersi keterjadian (occurrence) dan keakuratan (accuracy).</li>
+              <li><strong>Perluas Substantive Tests of Details of Balances (TDB):</strong>
+                Kirim surat konfirmasi piutang positif kepada seluruh debitur utama (&gt; Rp 300 Juta) dan lakukan konfirmasi buta (<em>blank confirmation</em>).</li>
+              <li><strong>Perluas Sales Cutoff Test:</strong> Periksa 100% dokumen pengiriman 10 hari sebelum dan 10 hari sesudah 31 Desember 2023.</li>
+              <li><strong>Uji Investigatif Kas:</strong> Lakukan penelusuran bukti setor bank untuk membongkar indikasi perputaran penerimaan kas (<em>lapping</em>).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 4: MATRIKS PENGUJIAN TRANSAKSI & DIRECTION OF TESTING                 -->
+    <!-- ========================================================================= -->
+    <section id="tab-direction" class="tab-content-pane">
+      <div class="section-head">
+        <div>
+          <span class="section-head-tag">Komponen Anatomi 4 &bull; Arens Bab 14 (Tabel 14-2 &amp; Gambar 14-4)</span>
+          <h2>Matriks Pengujian Transaksi (TOC &amp; STOT) &amp; Arah Pengujian Dokumen</h2>
+        </div>
+        <div>
+          <button class="btn btn-outline-brass btn-sm" onclick="openExplorationModal('matrix-guide')">
+            <i data-lucide="help-circle" style="width:14px;height:14px;"></i>
+            Pedoman Metodologi 4-Langkah
+          </button>
+        </div>
+      </div>
+      <p class="section-description">
+        Salah satu konsep paling krusial dalam audit siklus penjualan (Arens Chapter 14) adalah <strong>Direction of Testing (Arah Pengujian)</strong>. Pengujian keterjadian (Occurrence) dan kelengkapan (Completeness) menuntut titik awal dan arah penelusuran yang bertolak belakang secara diametral. Salah arah pengujian merupakan cacat audit fatal (<em>serious audit deficiency</em>).
+      </p>
+
+      <!-- Direction of Testing Interactive Schematic (Gambar 14-4 Arens) -->
+      <div class="direction-canvas">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <div>
+            <h3 style="font-family:var(--font-headline); font-size:1.15rem; margin:0;">Visualizer Interaktif: Direction of Testing (Figure 14-4)</h3>
+            <span style="font-size:0.8rem; color:var(--on-surface-variant);">Pilih mode arah di bawah untuk melihat animasi jalur pembuktian dokumen:</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary btn-sm" id="btn-vouch-mode" onclick="setDirectionMode('vouch')">
+              <i data-lucide="arrow-left" style="width:14px;height:14px;"></i>
+              Mode VOUCHING (Asersi Keterjadian / Occurrence)
+            </button>
+            <button class="btn btn-secondary btn-sm" id="btn-trace-mode" onclick="setDirectionMode('trace')">
+              <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+              Mode TRACING (Asersi Kelengkapan / Completeness)
+            </button>
+          </div>
+        </div>
+
+        <!-- Flowchart Steps -->
+        <div class="direction-steps-container">
+          <!-- Step 1: Customer Order -->
+          <div class="doc-step-box" id="step-order">
+            <div class="doc-step-icon"><i data-lucide="shopping-cart"></i></div>
+            <div class="doc-step-title">Pesanan Pelanggan</div>
+            <div class="doc-step-sub">Customer PO &bull; Otorisasi Kredit</div>
+            <div style="font-size:0.7rem; color:var(--tertiary); margin-top:4px;">Dokumen Awal</div>
+          </div>
+
+          <div class="step-arrow-divider" id="arrow-1"><i data-lucide="arrow-right"></i></div>
+
+          <!-- Step 2: Shipping Document / Bill of Lading -->
+          <div class="doc-step-box" id="step-shipping">
+            <div class="doc-step-icon"><i data-lucide="truck"></i></div>
+            <div class="doc-step-title">Surat Jalan (BL)</div>
+            <div class="doc-step-sub">Bill of Lading Gudang Logistik</div>
+            <div style="font-size:0.7rem; color:var(--secondary); font-weight:700; margin-top:4px;">Bukti Fisik Pengiriman</div>
+          </div>
+
+          <div class="step-arrow-divider" id="arrow-2"><i data-lucide="arrow-right"></i></div>
+
+          <!-- Step 3: Sales Invoice -->
+          <div class="doc-step-box" id="step-invoice">
+            <div class="doc-step-icon"><i data-lucide="file-text"></i></div>
+            <div class="doc-step-title">Faktur Penjualan</div>
+            <div class="doc-step-sub">Sales Invoice Terotorisasi</div>
+            <div style="font-size:0.7rem; color:var(--tertiary); margin-top:4px;">Penagihan Finansial</div>
+          </div>
+
+          <div class="step-arrow-divider" id="arrow-3"><i data-lucide="arrow-right"></i></div>
+
+          <!-- Step 4: Sales Journal -->
+          <div class="doc-step-box" id="step-journal">
+            <div class="doc-step-icon"><i data-lucide="book-open"></i></div>
+            <div class="doc-step-title">Jurnal Penjualan</div>
+            <div class="doc-step-sub">Sales Journal &amp; Piutang Subledger</div>
+            <div style="font-size:0.7rem; color:var(--primary); margin-top:4px;">Pencatatan Buku</div>
+          </div>
+
+          <div class="step-arrow-divider" id="arrow-4"><i data-lucide="arrow-right"></i></div>
+
+          <!-- Step 5: General Ledger -->
+          <div class="doc-step-box" id="step-ledger">
+            <div class="doc-step-icon"><i data-lucide="database"></i></div>
+            <div class="doc-step-title">Buku Besar (GL)</div>
+            <div class="doc-step-sub">Akun Kontrol Piutang 1020-100</div>
+            <div style="font-size:0.7rem; color:var(--primary); font-weight:700; margin-top:4px;">Laporan Keuangan</div>
+          </div>
+        </div>
+
+        <!-- Dynamic Indicator Banner -->
+        <div id="direction-indicator-banner" class="flow-indicator-banner vouch-mode">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="dir-banner-title">PENGUJIAN VOUCHING &mdash; MENGUJI ASERSI KETERJADIAN (OCCURRENCE)</strong>
+            <span class="tag tag-error" id="dir-banner-tag">Mendeteksi Penjualan Fiktif</span>
+          </div>
+          <p id="dir-banner-desc" style="margin:6px 0 0 0;">
+            <strong>Arah Pengujian:</strong> Dari Buku Besar &amp; Jurnal Penjualan &rarr; <em>Mundur ke Belakang</em> &rarr; Faktur Penjualan &rarr; Surat Jalan (Bill of Lading) &rarr; Bukti Pesanan Pelanggan.<br>
+            <strong>Tujuan Kritis:</strong> Memastikan tidak ada transaksi penjualan yang dibukukan tanpa adanya pengiriman fisik riil barang (<em>nonexistent transactions / overstatement</em>). Prosedur ini sukses membongkar <strong>Faktur Fiktif INV-8355 (Rp 680 Juta)</strong> yang tidak memiliki lampiran Bill of Lading!
+          </p>
+        </div>
+      </div>
+
+      <!-- 5-Column Audit Matrix Table (Tabel 14-2 Arens) -->
+      <div class="figure-card">
+        <div class="figure-label">Matriks 5 Komponen Pengujian Transaksi Penjualan (Arens Table 14-2)</div>
+        <h3 style="font-family:var(--font-headline); font-size:1.15rem; margin:0 0 var(--space-xs) 0;">Struktur Hubungan Asersi, Pengendalian, TOC, dan STOT:</h3>
+
+        <div class="audit-table-wrap">
+          <table class="audit-table" style="font-size:0.83rem;">
+            <thead>
+              <tr>
+                <th style="width:130px;">Asersi &amp; Audit Objective</th>
+                <th style="width:230px;">Pengendalian Internal Kunci (Key Controls)</th>
+                <th style="width:230px;">Pengujian Pengendalian (Tests of Controls &bull; TOC)</th>
+                <th style="width:180px;">Kelemahan Pengendalian (Deficiencies)</th>
+                <th>Pengujian Substantif Transaksi (STOT)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong style="color:var(--primary);">1. Keterjadian (Occurrence)</strong>
+                  <div style="font-size:0.72rem; color:var(--on-surface-variant);">Penjualan tercatat benar-benar terjadi</div>
+                </td>
+                <td>Perekaman faktur ke sistem penjualan mensyaratkan pencocokan otomatis 3-dokumen: Sales Order, Shipping Document, &amp; PO Pelanggan.</td>
+                <td>Periksa sampel faktur penjualan dan uji eksistensi nomor Bill of Lading terlampir serta otorisasi pengiriman barang.</td>
+                <td>Manajemen dapat melakukan <em>sales override</em> tanpa validasi sistem logistik fisik.</td>
+                <td><strong style="color:var(--error);">Vouching:</strong> Vouch entri jurnal penjualan ke faktur pendukung dan Bill of Lading (Prosedur pembongkaran INV-8355).</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong style="color:var(--secondary);">2. Kelengkapan (Completeness)</strong>
+                  <div style="font-size:0.72rem; color:var(--on-surface-variant);">Semua pengiriman telah difakturkan</div>
+                </td>
+                <td>Dokumen pengiriman (Surat Jalan/BL) bernomor urut tercetak (<em>prenumbered</em>) dan direkonsiliasi periodik dengan buku penjualan.</td>
+                <td>Uji pertanggungjawaban nomor urut surat jalan gudang dan telusur nomor yang belum terbit faktur.</td>
+                <td>Surat jalan dibuat manual tanpa penomoran sekuensial sistematis yang terkunci di sistem ERP.</td>
+                <td><strong style="color:var(--secondary);">Tracing:</strong> Telusur sampel Surat Jalan dari buku logistik gudang ke faktur dan jurnal penjualan untuk mendeteksi pengiriman tanpa tagihan.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong style="color:var(--tertiary);">3. Keakuratan (Accuracy)</strong>
+                  <div style="font-size:0.72rem; color:var(--on-surface-variant);">Perhitungan harga &amp; jumlah benar</div>
+                </td>
+                <td>Harga jual dan diskon diisi otomatis dari <em>Authorized Price Master File</em> yang terkunci; perkalian ekstensi divalidasi komputer.</td>
+                <td>Uji file induk daftar harga resmi dan verifikasi pembatasan akses pengubahan harga oleh staf penjualan.</td>
+                <td>Staf entri faktur diizinkan mengetik harga manual tanpa memerlukan persetujuan manajer penjualan.</td>
+                <td>Hitung ulang (<em>recalculate</em>) perkalian kuantitas &times; harga unit pada faktur dan cocokkan ke daftar harga katalog resmi (Temuan INV-8890).</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong style="color:var(--primary);">4. Pisah Batas (Timing/Cutoff)</strong>
+                  <div style="font-size:0.72rem; color:var(--on-surface-variant);">Pencatatan pada tanggal &amp; periode tepat</div>
+                </td>
+                <td>Sistem ERP mengunci pengakuan pendapatan hanya pada tanggal konfirmasi pengiriman barang tiba atau serah terima kendali fisik.</td>
+                <td>Bandingkan tanggal faktur penjualan dengan tanggal fisik penandatanganan surat jalan oleh kurir/penerima.</td>
+                <td>Faktur penjualan dapat diterbitkan di muka (<em>pre-billing</em>) sebelum barang fisik meninggalkan gudang pabrik.</td>
+                <td>Bandingkan transaksi penjualan 10 hari sebelum &amp; sesudah akhir tahun buku dengan tanggal pengiriman fisik barang (Temuan INV-8912).</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong style="color:var(--on-surface);">5. Posting &amp; Ringkasan</strong>
+                  <div style="font-size:0.72rem; color:var(--on-surface-variant);">Posting ke buku pembantu &amp; GL akurat</div>
+                </td>
+                <td>Sistem secara otomatis memposting jurnal harian ke akun kontrol buku besar dan buku pembantu piutang tanpa intervensi manual.</td>
+                <td>Gunakan perangkat lunak audit (GAS/Excel) untuk merekonsiliasi total saldo kartu piutang pelanggan dengan saldo akun kontrol GL.</td>
+                <td>Tidak pernah dilakukan rekonsiliasi bulanan antara subledger piutang dengan akun kontrol buku besar (GL).</td>
+                <td>Rekonsiliasi total buku pembantu piutang dengan akun kontrol Buku Besar 1020-100 (Temuan selisih Rp 700 Juta).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 5: TEMUAN AUDIT & FRAUD LAPPING                                       -->
+    <!-- ========================================================================= -->
+    <section id="tab-anomalies" class="tab-content-pane">
+      <div class="section-head">
+        <div>
+          <span class="section-head-tag">Komponen Anatomi 5 &bull; Investigasi Bukti &amp; Anomali Transaksi</span>
+          <h2>Dossier 5 Temuan Audit Material &amp; Skema Fraud Lapping Kas</h2>
+        </div>
+        <div>
+          <button class="btn btn-outline-brass btn-sm" onclick="filterAnomalies('all')">
+            Semua Temuan (5)
+          </button>
+        </div>
+      </div>
+      <p class="section-description">
+        Dari hasil pelaksanaan prosedur audit pengujian substantif transaksi dan saldo pada PT Perkasa Tekno Utama, tim auditor berhasil mengungkap 5 temuan signifikan dengan akumulasi dampak moneter sebesar <strong>Rp 2.045.000.000</strong> (jauh melampaui Planning Materiality Rp 750 Juta dan Tolerable Error Rp 450 Juta).
+      </p>
+
+      <!-- Anomaly Cards Container -->
+      <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+
+        <!-- Case 1: Premature Cutoff -->
+        <div class="anomaly-card danger">
+          <div class="anomaly-header">
+            <div>
+              <span class="tag tag-error">Temuan 1 &bull; Pisah Batas (Cutoff)</span>
+              <h3 class="anomaly-title" style="margin-top:4px;">Faktur INV-8912 &mdash; Pengakuan Penjualan Prematur (Premature Cutoff)</h3>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; color:var(--error);">Rp 480.000.000</span>
+              <div style="font-size:0.75rem; color:var(--on-surface-variant);">&gt; TE (Rp 450 Juta) &bull; Material</div>
+            </div>
+          </div>
+          <div class="anomaly-details-grid">
+            <div><strong>Debitur:</strong> Toko Maju Jaya</div>
+            <div><strong>Tgl Faktur:</strong> 31 Desember 2023</div>
+            <div><strong>Tgl Fisik BL:</strong> 03 Januari 2024</div>
+            <div><strong>Asersi Dilanggar:</strong> Cutoff &amp; PSAK 72</div>
+          </div>
+          <p style="font-size:0.875rem; margin:0 0 8px 0;">
+            <strong>Kondisi Audit:</strong> Faktur INV-8912 senilai Rp 480.000.000 (belum termasuk PPN Rp 52.800.000, Total Piutang Rp 532.800.000) telah dibukukan sebagai pendapatan per 31 Desember 2023. Namun saat auditor melakukan pengujian pisah batas (<em>sales cutoff test</em>) dan memeriksa dokumen fisik pengiriman di gudang ekspedisi, ditemukan bahwa Surat Jalan (Bill of Lading No. BL-2024-0012) baru ditandatangani dan barang fisik baru diberangkatkan pada tanggal <strong>03 Januari 2024</strong>.
+          </p>
+          <div style="font-size:0.82rem; background:rgba(155,44,44,0.06); padding:6px 10px; border-left:3px solid var(--error);">
+            <strong>Pelanggaran Standar:</strong> PSAK 72 (Pendapatan dari Kontrak dengan Pelanggan) mensyaratkan pendapatan hanya boleh diakui ketika entitas telah memenuhi kewajiban pelaksanaan dengan mengalihkan pengendalian barang kepada pelanggan. Pengakuan sebelum pengalihan kendali mengakibatkan <em>overstatement</em> laba dan piutang 2023.
+          </div>
+        </div>
+
+        <!-- Case 2: Fictitious Sales -->
+        <div class="anomaly-card danger">
+          <div class="anomaly-header">
+            <div>
+              <span class="tag tag-error">Temuan 2 &bull; Keterjadian (Occurrence)</span>
+              <h3 class="anomaly-title" style="margin-top:4px;">Faktur INV-8355 &mdash; Penjualan Fiktif Tanpa Bukti Pengiriman Gudang</h3>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; color:var(--error);">Rp 680.000.000</span>
+              <div style="font-size:0.75rem; color:var(--on-surface-variant);">&gt; TE (Rp 450 Juta) &bull; Material &amp; Fraud Risk</div>
+            </div>
+          </div>
+          <div class="anomaly-details-grid">
+            <div><strong>Debitur:</strong> CV Selular Perkasa</div>
+            <div><strong>Tgl Faktur:</strong> 28 Desember 2023</div>
+            <div><strong>Surat Jalan:</strong> TIDAK ADA (Nihil di Gudang)</div>
+            <div><strong>Asersi Dilanggar:</strong> Occurrence &amp; SA 500</div>
+          </div>
+          <p style="font-size:0.875rem; margin:0 0 8px 0;">
+            <strong>Kondisi Audit:</strong> Melalui prosedur <em>vouching</em> dari Jurnal Penjualan ke dokumen sumber, tim auditor meminta Surat Jalan resmi untuk Faktur INV-8355 sebesar Rp 680.000.000 (Total Piutang + PPN = Rp 754.800.000). Bagian gudang mengonfirmasi tidak pernah menerima perintah muat (<em>shipping order</em>) dan tidak pernah mengirimkan unit barang tersebut. Investigasi internal menunjukkan transaksi sengaja diinput staf atas instruksi lisan manajemen penjualan untuk mengejar target bonus akhir tahun (<em>management override of controls</em>).
+          </p>
+          <div style="font-size:0.82rem; background:rgba(155,44,44,0.06); padding:6px 10px; border-left:3px solid var(--error);">
+            <strong>Pelanggaran Standar:</strong> SA 500 &amp; ISA 240. Transaksi fiktif melanggar asersi keterjadian secara fundamental dan wajib dieliminasi total dari laporan keuangan.
+          </div>
+        </div>
+
+        <!-- Case 3: Price Calculation Error -->
+        <div class="anomaly-card warning">
+          <div class="anomaly-header">
+            <div>
+              <span class="tag tag-warning">Temuan 3 &bull; Keakuratan (Accuracy)</span>
+              <h3 class="anomaly-title" style="margin-top:4px;">Faktur INV-8890 &mdash; Kesalahan Kalkulasi Harga Unit (Pricing Overstatement)</h3>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; color:var(--warning);">Rp 35.000.000</span>
+              <div style="font-size:0.75rem; color:var(--on-surface-variant);">&gt; SUM (Rp 22,5M) &bull; Tercatat di SUM Schedule</div>
+            </div>
+          </div>
+          <div class="anomaly-details-grid">
+            <div><strong>Debitur:</strong> Toko Sukses Jaya</div>
+            <div><strong>Tgl Faktur:</strong> 15 Desember 2023</div>
+            <div><strong>Harga Master:</strong> Rp 1.500.000 / unit</div>
+            <div><strong>Harga Faktur:</strong> Rp 1.850.000 / unit (100 unit)</div>
+          </div>
+          <p style="font-size:0.875rem; margin:0 0 8px 0;">
+            <strong>Kondisi Audit:</strong> Pengujian substantif keakuratan harga (<em>recalculation</em>) atas 100 unit router industri pada Faktur INV-8890 mengungkap bahwa staf penagihan menginput harga Rp 1.850.000 per unit, padahal daftar harga resmi (<em>Authorized Price Master List</em>) menetapkan Rp 1.500.000 per unit. Selisih harga menghasilkan overstatement penjualan sebesar Rp 35.000.000 (dan overstatement PPN Rp 3.850.000).
+          </p>
+          <div style="font-size:0.82rem; background:rgba(180,83,9,0.06); padding:6px 10px; border-left:3px solid var(--warning);">
+            <strong>Klasifikasi Materialitas:</strong> Nilai Rp 35 Juta melebihi SUM (Rp 22,5 Juta) namun di bawah TE (Rp 450 Juta). Terindikasi sebagai defisiensi verifikasi internal faktur (TOC Attribute 4 gagal).
+          </div>
+        </div>
+
+        <!-- Case 4: Lapping Fraud Scheme -->
+        <div class="anomaly-card danger">
+          <div class="anomaly-header">
+            <div>
+              <span class="tag tag-error">Temuan 4 &bull; SA 240 / Kecurangan Lapping</span>
+              <h3 class="anomaly-title" style="margin-top:4px;">Voucher CR-4102 &mdash; Indikasi Fraud Lapping Penerimaan Kas oleh Kasir</h3>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; color:var(--error);">Rp 150.000.000</span>
+              <div style="font-size:0.75rem; color:var(--on-surface-variant);">Embezzlement &bull; Skema Gali Lubang Tutup Lubang</div>
+            </div>
+          </div>
+          <div class="anomaly-details-grid">
+            <div><strong>Pelaku / Fungsi:</strong> Kasir Penerimaan Kas</div>
+            <div><strong>Debitur Korban 1:</strong> PT Bina Sarana (Bayar 20 Des)</div>
+            <div><strong>Debitur Korban 2:</strong> PT Antara Mega (Ditutup 26 Des)</div>
+            <div><strong>Dampak:</strong> Kas Hilang / Piutang Salah Alokasi</div>
+          </div>
+          <p style="font-size:0.875rem; margin:0 0 8px 0;">
+            <strong>Kondisi Audit (Arens Bab 14 Hal 513):</strong> Auditor mengidentifikasi anomali keterlambatan posting kas (<em>delayed posting</em>) selama 6 hari kerja pada penerimaan cek sebesar Rp 150.000.000 dari PT Bina Sarana. Investigasi konfirmasi bank membuktikan kasir mengambil tunai dana pelunasan PT Bina Sarana pada 20 Desember 2023 untuk kepentingan pribadi. Untuk menutupi saldo piutang PT Bina Sarana yang jatuh tempo, kasir menggunakan setoran masuk dari PT Antara Mega pada 26 Desember 2023.
+          </p>
+          <div style="font-size:0.82rem; background:rgba(155,44,44,0.06); padding:6px 10px; border-left:3px solid var(--error);">
+            <strong>Defisiensi Pengendalian:</strong> Tidak ada pemisahan tugas (<em>segregation of duties</em>) antara fungsi penerimaan fisik cek kas dengan fungsi pembukuan kartu piutang (subledger). Auditor mereklasifikasi saldo ke Piutang Lain-Lain (Tuntutan Kasir).
+          </div>
+        </div>
+
+        <!-- Case 5: GL Control vs Subledger Discrepancy -->
+        <div class="anomaly-card danger">
+          <div class="anomaly-header">
+            <div>
+              <span class="tag tag-error">Temuan 5 &bull; Posting &amp; Ringkasan (Posting/Summarization)</span>
+              <h3 class="anomaly-title" style="margin-top:4px;">Selisih Rekonsiliasi Akun Kontrol GL vs Buku Pembantu Piutang (Subledger)</h3>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-family:var(--font-mono); font-size:1.25rem; font-weight:700; color:var(--error);">Rp 700.000.000</span>
+              <div style="font-size:0.75rem; color:var(--on-surface-variant);">&gt; TE (Rp 450 Juta) &bull; Unreconciled Variance</div>
+            </div>
+          </div>
+          <div class="anomaly-details-grid">
+            <div><strong>Akun Kontrol GL:</strong> Rp 18.420.000.000</div>
+            <div><strong>Total Subledger Kartu:</strong> Rp 17.720.000.000</div>
+            <div><strong>Selisih Tak Terjelaskan:</strong> Rp 700.000.000 (GL Lebih Besar)</div>
+            <div><strong>Asersi Dilanggar:</strong> Posting &amp; Summarization</div>
+          </div>
+          <p style="font-size:0.875rem; margin:0 0 8px 0;">
+            <strong>Kondisi Audit:</strong> Rekonsiliasi independen yang dilakukan auditor antara saldo Buku Besar akun 1020-100 dengan total daftar piutang individual pelanggan (<em>accounts receivable trial balance listing</em>) menunjukkan selisih sebesar Rp 700.000.000. Manajemen tidak dapat memberikan dokumen pendukung atau rincian identitas pelanggan atas selisih tersebut, yang berasal dari jurnal penyesuaian manual akhir tahun tanpa otorisasi formal.
+          </p>
+          <div style="font-size:0.82rem; background:rgba(155,44,44,0.06); padding:6px 10px; border-left:3px solid var(--error);">
+            <strong>Tindakan Audit:</strong> Auditor mengusulkan penghapusan selisih tersebut ke Beban Selisih / Kerugian Operasional dan menuntut dilakukannya pengetatan kontrol otorisasi <em>general journal entries</em>.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 6: SCHEDULE PROPOSED AJE & PERUMUSAN OPINI AUDIT SA 700/705            -->
+    <!-- ========================================================================= -->
+    <section id="tab-aje-opinion" class="tab-content-pane">
+      <div class="section-head">
+        <div>
+          <span class="section-head-tag">Komponen Anatomi 6 &bull; Evaluasi Bukti &amp; Standar Pelaporan SA 700 / SA 705</span>
+          <h2>Daftar Usulan Jurnal Penyesuaian (Proposed AJE) &amp; Simulator Opini Audit</h2>
+        </div>
+        <div>
+          <button class="btn btn-primary btn-sm" onclick="setAllAjeStatus(true)">
+            <i data-lucide="check-check" style="width:14px;height:14px;"></i>
+            Simulasi: Terima Seluruh AJE
+          </button>
+          <button class="btn btn-danger btn-sm" onclick="setAllAjeStatus(false)" style="margin-left:6px;">
+            <i data-lucide="x-circle" style="width:14px;height:14px;"></i>
+            Simulasi: Tolak Seluruh AJE
+          </button>
+        </div>
+      </div>
+      <p class="section-description">
+        Auditor tidak memiliki wewenang untuk mengubah catatan akuntansi klien secara sepihak. Auditor menyusun <em>Proposed Adjusting Journal Entries (AJE)</em>. Keputusan manajemen untuk menerima atau menolak AJE menentukan secara langsung bentuk <strong>Opini Audit Resmi (SA 700 / SA 705)</strong> yang wajib diterbitkan.
+      </p>
+
+      <!-- Interactive AJE Schedule Table -->
+      <div class="audit-table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th style="width:60px;">No.</th>
+              <th style="width:90px;">Kode Akun</th>
+              <th>Deskripsi Usulan Jurnal Penyesuaian (Proposed AJE)</th>
+              <th class="num" style="width:150px;">Debet (Rp)</th>
+              <th class="num" style="width:150px;">Kredit (Rp)</th>
+              <th style="width:160px;">Dasar Acuan PSAK/SA</th>
+              <th style="width:140px; text-align:center;">Respon Klien</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- AJE 1 -->
+            <tr>
+              <td rowspan="3" style="font-weight:700; text-align:center; vertical-align:middle; background:var(--surface-container-low);">1</td>
+              <td style="font-family:var(--font-mono);">4010-100</td>
+              <td>Penjualan Kredit (INV-8912 &mdash; Eliminasi Pengakuan Prematur)</td>
+              <td class="num">480.000.000</td>
+              <td class="num">&mdash;</td>
+              <td rowspan="3" style="font-size:0.75rem; vertical-align:middle;">
+                <strong>PSAK 72:</strong> Pengalihan kendali fisik barang baru terjadi 03 Jan 2024 (BL-2024-0012)
+              </td>
+              <td rowspan="3" style="text-align:center; vertical-align:middle;">
+                <label style="cursor:pointer; display:inline-flex; align-items:center; gap:4px; font-size:0.8rem; font-weight:600;">
+                  <input type="checkbox" id="chk-aje-1" checked onchange="handleAjeToggle()">
+                  <span id="txt-aje-1" style="color:var(--secondary);">Disetujui</span>
+                </label>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--font-mono);">2010-200</td>
+              <td>Utang PPN Keluaran</td>
+              <td class="num">52.800.000</td>
+              <td class="num">&mdash;</td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--font-mono);">1020-100</td>
+              <td style="padding-left:24px;">Piutang Usaha &mdash; Toko Maju Jaya</td>
+              <td class="num">&mdash;</td>
+              <td class="num" style="color:var(--error); font-weight:600;">532.800.000</td>
+            </tr>
+
+            <!-- AJE 2 -->
+            <tr style="background:#fffcf5;">
+              <td rowspan="3" style="font-weight:700; text-align:center; vertical-align:middle; background:var(--surface-container-low);">2</td>
+              <td style="font-family:var(--font-mono);">4010-100</td>
+              <td>Penjualan Kredit (INV-8355 &mdash; Pembatalan Penjualan Fiktif)</td>
+              <td class="num">680.000.000</td>
+              <td class="num">&mdash;</td>
+              <td rowspan="3" style="font-size:0.75rem; vertical-align:middle;">
+                <strong>SA 500 / ISA 240:</strong> Tidak ada bukti pengiriman gudang riil (Occurrence Breach)
+              </td>
+              <td rowspan="3" style="text-align:center; vertical-align:middle;">
+                <label style="cursor:pointer; display:inline-flex; align-items:center; gap:4px; font-size:0.8rem; font-weight:600;">
+                  <input type="checkbox" id="chk-aje-2" checked onchange="handleAjeToggle()">
+                  <span id="txt-aje-2" style="color:var(--secondary);">Disetujui</span>
+                </label>
+              </td>
+            </tr>
+            <tr style="background:#fffcf5;">
+              <td style="font-family:var(--font-mono);">2010-200</td>
+              <td>Utang PPN Keluaran</td>
+              <td class="num">74.800.000</td>
+              <td class="num">&mdash;</td>
+            </tr>
+            <tr style="background:#fffcf5;">
+              <td style="font-family:var(--font-mono);">1020-100</td>
+              <td style="padding-left:24px;">Piutang Usaha &mdash; CV Selular Perkasa</td>
+              <td class="num">&mdash;</td>
+              <td class="num" style="color:var(--error); font-weight:600;">754.800.000</td>
+            </tr>
+
+            <!-- AJE 3 -->
+            <tr>
+              <td rowspan="3" style="font-weight:700; text-align:center; vertical-align:middle; background:var(--surface-container-low);">3</td>
+              <td style="font-family:var(--font-mono);">4010-100</td>
+              <td>Penjualan Kredit (INV-8890 &mdash; Koreksi Salah Ekstensi Harga)</td>
+              <td class="num">35.000.000</td>
+              <td class="num">&mdash;</td>
+              <td rowspan="3" style="font-size:0.75rem; vertical-align:middle;">
+                <strong>PSAK 72 Accuracy:</strong> Koreksi kelebihan harga faktur vs daftar resmi master file
+              </td>
+              <td rowspan="3" style="text-align:center; vertical-align:middle;">
+                <label style="cursor:pointer; display:inline-flex; align-items:center; gap:4px; font-size:0.8rem; font-weight:600;">
+                  <input type="checkbox" id="chk-aje-3" checked onchange="handleAjeToggle()">
+                  <span id="txt-aje-3" style="color:var(--secondary);">Disetujui</span>
+                </label>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--font-mono);">2010-200</td>
+              <td>Utang PPN Keluaran</td>
+              <td class="num">3.850.000</td>
+              <td class="num">&mdash;</td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--font-mono);">1020-100</td>
+              <td style="padding-left:24px;">Piutang Usaha &mdash; Toko Sukses Jaya</td>
+              <td class="num">&mdash;</td>
+              <td class="num" style="color:var(--error); font-weight:600;">38.850.000</td>
+            </tr>
+
+            <!-- AJE 4 -->
+            <tr style="background:#fffcf5;">
+              <td rowspan="2" style="font-weight:700; text-align:center; vertical-align:middle; background:var(--surface-container-low);">4</td>
+              <td style="font-family:var(--font-mono);">1030-100</td>
+              <td>Piutang Lain-Lain &mdash; Tuntutan Kasir (Fraud Lapping CR-4102)</td>
+              <td class="num">150.000.000</td>
+              <td class="num">&mdash;</td>
+              <td rowspan="2" style="font-size:0.75rem; vertical-align:middle;">
+                <strong>SA 240:</strong> Reklasifikasi penggelapan kasir dari piutang usaha dagang
+              </td>
+              <td rowspan="2" style="text-align:center; vertical-align:middle;">
+                <label style="cursor:pointer; display:inline-flex; align-items:center; gap:4px; font-size:0.8rem; font-weight:600;">
+                  <input type="checkbox" id="chk-aje-4" checked onchange="handleAjeToggle()">
+                  <span id="txt-aje-4" style="color:var(--secondary);">Disetujui</span>
+                </label>
+              </td>
+            </tr>
+            <tr style="background:#fffcf5;">
+              <td style="font-family:var(--font-mono);">1020-100</td>
+              <td style="padding-left:24px;">Piutang Usaha &mdash; PT Bina Sarana</td>
+              <td class="num">&mdash;</td>
+              <td class="num" style="color:var(--error); font-weight:600;">150.000.000</td>
+            </tr>
+
+            <!-- AJE 5 -->
+            <tr>
+              <td rowspan="2" style="font-weight:700; text-align:center; vertical-align:middle; background:var(--surface-container-low);">5</td>
+              <td style="font-family:var(--font-mono);">5010-100</td>
+              <td>Beban Kerugian / Selisih Penyesuaian Audit</td>
+              <td class="num">700.000.000</td>
+              <td class="num">&mdash;</td>
+              <td rowspan="2" style="font-size:0.75rem; vertical-align:middle;">
+                <strong>PSAK 1:</strong> Eliminasi saldo piutang tanpa rincian pendukung subledger
+              </td>
+              <td rowspan="2" style="text-align:center; vertical-align:middle;">
+                <label style="cursor:pointer; display:inline-flex; align-items:center; gap:4px; font-size:0.8rem; font-weight:600;">
+                  <input type="checkbox" id="chk-aje-5" checked onchange="handleAjeToggle()">
+                  <span id="txt-aje-5" style="color:var(--secondary);">Disetujui</span>
+                </label>
+              </td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--font-mono);">1020-100</td>
+              <td style="padding-left:24px;">Piutang Usaha &mdash; Akun Kontrol Buku Besar (GL)</td>
+              <td class="num">&mdash;</td>
+              <td class="num" style="color:var(--error); font-weight:600;">700.000.000</td>
+            </tr>
+
+            <!-- Total AJE -->
+            <tr class="row-total">
+              <td colspan="3" style="text-align:right;">TOTAL USULAN JURNAL PENYESUAIAN AUDIT (AJE):</td>
+              <td class="num" style="color:var(--error);">2.176.450.000</td>
+              <td class="num" style="color:var(--error);">2.176.450.000</td>
+              <td colspan="2" style="font-size:0.75rem; font-family:var(--font-body); font-weight:normal;">
+                Dampak Laba Kotor: <strong>Rp 2.045.000.000</strong>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Financial Statements Dynamic Impact & Decision Engine -->
+      <div class="grid-2col" style="margin-top:var(--space-lg);">
+        <!-- Real-time Financial Impact -->
+        <div class="figure-card">
+          <div class="figure-label">Dampak Dinamis Terhadap Laporan Keuangan Klien</div>
+          <h3 style="font-family:var(--font-headline); font-size:1.1rem; margin:0 0 var(--space-xs) 0;">Posisi Saldo Sebelum vs Sesudah AJE:</h3>
+
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:0.85rem; margin-top:var(--space-sm);">
+            <div style="display:flex; justify-content:space-between; background:var(--surface-container); padding:8px 12px; border-radius:var(--rounded);">
+              <span>Laba Sebelum Pajak (EBT) Semula:</span>
+              <span style="font-family:var(--font-mono); font-weight:700;">Rp 15.000.000.000</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; background:rgba(155,44,44,0.06); padding:8px 12px; border-radius:var(--rounded); color:var(--error);">
+              <span>Koreksi Penurunan Laba dari AJE Disetujui:</span>
+              <span style="font-family:var(--font-mono); font-weight:700;" id="stat-ebt-cut">- Rp 2.045.000.000</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; background:var(--surface-container-high); padding:8px 12px; border-radius:var(--rounded); font-weight:700;">
+              <span>Laba Sebelum Pajak Disesuaikan (Audited EBT):</span>
+              <span style="font-family:var(--font-mono); color:var(--primary);" id="stat-ebt-final">Rp 12.955.000.000</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; background:var(--surface-container); padding:8px 12px; border-radius:var(--rounded); margin-top:6px;">
+              <span>Piutang Usaha Kotor Semula:</span>
+              <span style="font-family:var(--font-mono); font-weight:700;">Rp 18.420.000.000</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; background:rgba(155,44,44,0.06); padding:8px 12px; border-radius:var(--rounded); color:var(--error);">
+              <span>Pengurangan Piutang dari AJE Disetujui:</span>
+              <span style="font-family:var(--font-mono); font-weight:700;" id="stat-ar-cut">- Rp 2.176.450.000</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; background:var(--surface-container-high); padding:8px 12px; border-radius:var(--rounded); font-weight:700;">
+              <span>Piutang Usaha Disesuaikan (Audited AR):</span>
+              <span style="font-family:var(--font-mono); color:var(--primary);" id="stat-ar-final">Rp 16.243.550.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SA 700 / SA 705 Opinion Formulator -->
+        <div class="figure-card accent-brass">
+          <div class="figure-label">Perumusan Simpulan Opini Auditor (SA 700 / SA 705)</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:0.85rem; color:var(--on-surface-variant);">Total Salah Saji Tak Terkoreksi:</span>
+            <span style="font-family:var(--font-mono); font-weight:700; font-size:1.15rem;" id="unadjusted-total-text">Rp 0</span>
+          </div>
+
+          <!-- Opinion Meter -->
+          <div class="eval-meter-wrap">
+            <div id="opinion-meter-fill" class="eval-meter-fill success" style="width: 0%;"></div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--on-surface-variant); margin-bottom:var(--space-md);">
+            <span>Batas SUM: Rp 22,5M</span>
+            <span>TE: Rp 450M</span>
+            <span>PM: Rp 750M</span>
+          </div>
+
+          <!-- Dynamic Opinion Outcome Banner -->
+          <div id="opinion-outcome-box" style="background:#ffffff; border:2px solid var(--secondary); padding:var(--space-md); text-align:center; border-radius:var(--rounded);">
+            <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--secondary);">
+              SIMPULAN OPINI AUDIT RESMI
+            </div>
+            <div id="opinion-outcome-title" style="font-family:var(--font-headline); font-size:1.35rem; color:var(--secondary); font-weight:700; margin:4px 0;">
+              OPINI WAJAR TANPA PENGECUALIAN (UNMODIFIED OPINION)
+            </div>
+            <p id="opinion-outcome-desc" style="font-size:0.82rem; color:var(--on-surface-variant); margin:0;">
+              Seluruh Usulan Jurnal Penyesuaian Audit (Proposed AJE) sebesar Rp 2,176 Miliar telah <strong>disetujui dan dibukukan</strong> oleh manajemen. Laporan keuangan bebas dari salah saji material dan menyajikan secara wajar posisi keuangan entitas sesuai SAK/PSAK.
+            </p>
+          </div>
+
+          <div style="margin-top:var(--space-md); text-align:center;">
+            <button class="btn btn-secondary btn-sm" onclick="scrollToReportDraft()">
+              <i data-lucide="file-text" style="width:14px;height:14px;"></i>
+              Lihat Draft Lengkap Laporan Auditor Independen
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formal Independent Auditor's Report Draft (Charter Institutional Paper) -->
+      <div class="opinion-letter" id="formal-report-draft">
+        <div class="opinion-letter-header">
+          <h3>LAPORAN AUDITOR INDEPENDEN</h3>
+          <p>Nomor: 00442/2.1098/AU.1/04/0987-1/1/XI/2026</p>
+          <p style="margin-top:6px;">Kepada Yth.<br><strong>Pemegang Saham dan Dewan Komisaris<br>PT Perkasa Tekno Utama</strong></p>
+        </div>
+
+        <div style="text-align:center;">
+          <div id="report-stamp" class="opinion-stamp-box unmodified">
+            OPINI WAJAR TANPA PENGECUALIAN
+          </div>
+        </div>
+
+        <div style="font-size:0.88rem; line-height:1.75; color:var(--on-surface); text-align:justify;">
+          <h4 style="font-family:var(--font-headline); font-size:1.05rem; margin:var(--space-md) 0 4px 0;">Opini Kami</h4>
+          <p id="rep-par-opinion" style="margin-top:0;">
+            Kami telah mengaudit laporan keuangan PT Perkasa Tekno Utama terlampir, yang terdiri dari laporan posisi keuangan tanggal 31 Desember 2023, serta laporan laba rugi dan penghasilan komprehensif lain, laporan perubahan ekuitas, dan laporan arus kas untuk tahun yang berakhir pada tanggal tersebut, serta catatan atas laporan keuangan, termasuk ringkasan kebijakan akuntansi yang signifikan.
+            <br><br>
+            Menurut opini kami, laporan keuangan terlampir menyajikan secara wajar, dalam semua hal yang material, posisi keuangan PT Perkasa Tekno Utama tanggal 31 Desember 2023, serta kinerja keuangan dan arus kasnya untuk tahun yang berakhir pada tanggal tersebut, sesuai dengan Standar Akuntansi Keuangan di Indonesia.
+          </p>
+
+          <h4 style="font-family:var(--font-headline); font-size:1.05rem; margin:var(--space-md) 0 4px 0;">Basis Opini</h4>
+          <p id="rep-par-basis" style="margin-top:0;">
+            Kami melaksanakan audit kami berdasarkan Standar Profesional Akuntan Publik (SPAP) yang ditetapkan oleh Institut Akuntan Publik Indonesia (IAPI) dan International Standards on Auditing (ISA). Tanggung jawab kami menurut standar tersebut diuraikan lebih lanjut dalam paragraf Tanggung Jawab Auditor terhadap Audit atas Laporan Keuangan pada laporan kami. Kami independen terhadap PT Perkasa Tekno Utama sesuai dengan ketentuan etika yang relevan dalam audit kami atas laporan keuangan di Indonesia, dan kami telah memenuhi tanggung jawab etika lainnya sesuai dengan ketentuan tersebut. Kami yakin bahwa bukti audit yang telah kami peroleh adalah cukup dan tepat untuk menyediakan suatu basis bagi opini kami.
+          </p>
+
+          <div id="adverse-detail-block" style="display:none; background:rgba(155,44,44,0.06); padding:var(--space-md); border-left:4px solid var(--error); margin:var(--space-md) 0;">
+            <strong style="color:var(--error); font-family:var(--font-headline); font-size:0.95rem;">Uraian Dasar Opini Tidak Wajar (Basis for Adverse Opinion &bull; SA 705):</strong>
+            <p id="adverse-detail-text" style="font-size:0.84rem; margin:6px 0 0 0;">
+              Sebagaimana dijelaskan pada temuan audit lapangan, manajemen menolak untuk menyesuaikan salah saji pengakuan pendapatan prematur (INV-8912 senilai Rp 480 Juta), penjualan fiktif tanpa surat jalan (INV-8355 senilai Rp 680 Juta), dan selisih pembukuan buku besar piutang usaha senilai Rp 700 Juta. Akumulasi salah saji tak terkoreksi sebesar Rp 2.045.000.000 melebihi ambang batas Planning Materiality (Rp 750 Juta) dan bersifat pervasif terhadap laporan keuangan secara keseluruhan.
+            </p>
+          </div>
+
+          <h4 style="font-family:var(--font-headline); font-size:1.05rem; margin:var(--space-md) 0 4px 0;">Hal Audit Utama (Key Audit Matters &bull; SA 701)</h4>
+          <p style="margin-top:0;">
+            Hal audit utama adalah hal-hal yang, menurut pertimbangan profesional kami, merupakan hal yang paling signifikan dalam audit kami atas laporan keuangan periode berjalan. Hal-hal ini mencakup pengujian keterjadian pengakuan pendapatan kontrak penjualan grosir sistem komputer dan evaluasi penurunan nilai piutang usaha berdasarkan kerangka kerugian kredit ekspektasian (ECL).
+          </p>
+        </div>
+
+        <!-- Signature Block -->
+        <div style="display:flex; justify-content:space-between; margin-top:var(--space-xl); padding-top:var(--space-md); border-top:1px solid var(--outline-variant); font-size:0.85rem;">
+          <div>
+            <div>Jakarta, 08 November 2026</div>
+            <div style="font-family:var(--font-headline); font-weight:700; color:var(--primary); margin-top:6px;">KAP PRADIPTA, RASUL &amp; REKAN</div>
+            <div style="margin-top:40px; font-weight:700;">Partner Penandatangan, CPA</div>
+            <div style="color:var(--on-surface-variant);">Nomor Registrasi Akuntan Publik: AP.0987</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="border:1px solid var(--outline); padding:6px 12px; display:inline-block; font-size:0.75rem; text-transform:uppercase; color:var(--tertiary);">
+              Official Audited Document
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Exploration Drawer / Modal -->
+  <div class="drawer-overlay" id="generic-modal" onclick="closeExplorationModal(event)">
+    <div class="drawer-box" onclick="event.stopPropagation()">
+      <button class="drawer-close" onclick="closeModalDirect()">&times;</button>
+      <div id="modal-body-content">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // State management for interactivity
+    let currentMainTab = 'tab-sheet';
+    let materialityState = {
+      ebt: 15000000000,
+      pmPct: 5.0,
+      tePct: 60.0,
+      sumPct: 5.0
+    };
+    let samplingState = {
+      n: 100,
+      dev: 8,
+      ter: 5.0,
+      aro: 5
+    };
+    let ajeState = {
+      aje1: true,
+      aje2: true,
+      aje3: true,
+      aje4: true,
+      aje5: true
+    };
+    let directionMode = 'vouch';
+
+    // Format currency to Indonesian Rupiah
+    function formatRp(val) {
+      return 'Rp ' + Number(val).toLocaleString('id-ID');
+    }
+
+    function formatShortRp(val) {
+      if (val >= 1000000000) {
+        return 'Rp ' + (val / 1000000000).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' M';
+      }
+      return 'Rp ' + (val / 1000000).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' Juta';
+    }
+
+    // Switch main tabs
+    function switchMainTab(tabId) {
+      currentMainTab = tabId;
+      const allPanes = document.querySelectorAll('.tab-content-pane');
+      allPanes.forEach(p => p.classList.remove('active'));
+
+      const activePane = document.getElementById(tabId);
+      if (activePane) activePane.classList.add('active');
+
+      const allBtns = document.querySelectorAll('.nav-tab-btn');
+      allBtns.forEach(b => b.classList.remove('active'));
+
+      const targetBtn = document.getElementById('btn-' + tabId);
+      if (targetBtn) targetBtn.classList.add('active');
+
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    }
+
+    // Interactive Tickmark Explanations
+    function explainTick(code) {
+      const display = document.getElementById('dynamic-tick-detail');
+      if (!display) return;
+
+      const meanings = {
+        'tb': 'Tickmark [tb]: Angka ini telah dicocokkan (tied out) secara sempurna ke Neraca Saldo (Trial Balance) dan General Ledger per 31 Desember 2023 tanpa selisih pembukuan.',
+        'py': 'Tickmark [py]: Angka saldo awal telah diverifikasi dengan Kertas Kerja Pemeriksaan (KKP) tahun buku sebelumnya (Prior Year) yang telah diaudit.',
+        'x': 'Tickmark [x]: Auditor telah melakukan pengujian ulang perhitungan matematis (Mathematical Verification / Recalculation) termasuk tarif PPN 11% dan perkalian kuantitas x harga unit.',
+        '@': 'Tickmark [@]: Telah dilakukan penjumlahan ke bawah (Footing) dan penjumlahan silang mendatar (Cross-footing) untuk memastikan integritas penjumlahan schedule.',
+        'c': 'Tickmark [c]: Saldo telah dikonfirmasi secara langsung oleh pihak ketiga melalui prosedur konfirmasi positif saldo piutang (ISA 505).',
+        'v': 'Tickmark [v]: Vouching &mdash; Saldo telah diuji mundur dari Jurnal Penjualan ke dokumen sumber fisik (Surat Jalan/Bill of Lading) untuk membuktikan Asersi Keterjadian (Occurrence).',
+        't': 'Tickmark [t]: Tracing &mdash; Pengujian maju dari Surat Jalan gudang ke faktur dan jurnal untuk membuktikan asersi kelengkapan (Completeness).',
+        'aje': 'Tickmark [AJE]: Posisi akun disesuaikan melalui Usulan Jurnal Penyesuaian Audit (Proposed AJE #1 s.d. #5) untuk mengoreksi salah saji material.'
+      };
+
+      display.innerHTML = meanings[code] || 'Tickmark terverifikasi dalam program kerja audit.';
+      display.style.animation = 'none';
+      setTimeout(() => {
+        display.style.animation = 'fadeIn 0.2s ease-out';
+      }, 10);
+    }
+
+    // Materiality Slider Handlers
+    function handleEbtSlider(val) {
+      materialityState.ebt = Number(val);
+      const textSpan = document.getElementById('ebt-val-text');
+      if (textSpan) textSpan.innerText = (materialityState.ebt / 1000000000).toFixed(2) + ' M';
+      updateMaterialityCalculations();
+    }
+
+    function handlePmSlider(val) {
+      materialityState.pmPct = Number(val);
+      const textSpan = document.getElementById('pm-pct-text');
+      if (textSpan) textSpan.innerText = materialityState.pmPct.toFixed(1) + '%';
+      updateMaterialityCalculations();
+    }
+
+    function handleTeSlider(val) {
+      materialityState.tePct = Number(val);
+      const textSpan = document.getElementById('te-pct-text');
+      if (textSpan) textSpan.innerText = materialityState.tePct.toFixed(1) + '%';
+      updateMaterialityCalculations();
+    }
+
+    function handleSumSlider(val) {
+      materialityState.sumPct = Number(val);
+      const textSpan = document.getElementById('sum-pct-text');
+      if (textSpan) textSpan.innerText = materialityState.sumPct.toFixed(1) + '%';
+      updateMaterialityCalculations();
+    }
+
+    function resetMaterialityDefault() {
+      materialityState = {
+        ebt: 15000000000,
+        pmPct: 5.0,
+        tePct: 60.0,
+        sumPct: 5.0
+      };
+      const ebtInp = document.getElementById('inp-ebt');
+      if (ebtInp) ebtInp.value = 15000000000;
+      const pmInp = document.getElementById('inp-pm-pct');
+      if (pmInp) pmInp.value = 5.0;
+      const teInp = document.getElementById('inp-te-pct');
+      if (teInp) teInp.value = 60.0;
+      const sumInp = document.getElementById('inp-sum-pct');
+      if (sumInp) sumInp.value = 5.0;
+
+      const ebtSpan = document.getElementById('ebt-val-text');
+      if (ebtSpan) ebtSpan.innerText = '15,00 M';
+      const pmSpan = document.getElementById('pm-pct-text');
+      if (pmSpan) pmSpan.innerText = '5.0%';
+      const teSpan = document.getElementById('te-pct-text');
+      if (teSpan) teSpan.innerText = '60.0%';
+      const sumSpan = document.getElementById('sum-pct-text');
+      if (sumSpan) sumSpan.innerText = '5.0%';
+
+      updateMaterialityCalculations();
+    }
+
+    function updateMaterialityCalculations() {
+      const pmVal = materialityState.ebt * (materialityState.pmPct / 100);
+      const teVal = pmVal * (materialityState.tePct / 100);
+      const sumVal = teVal * (materialityState.sumPct / 100);
+
+      // Update card displays
+      const ebtDisp = document.getElementById('card-ebt-display');
+      if (ebtDisp) ebtDisp.innerText = formatShortRp(materialityState.ebt);
+
+      const pmDisp = document.getElementById('card-pm-display');
+      if (pmDisp) pmDisp.innerText = formatShortRp(pmVal);
+
+      const teDisp = document.getElementById('card-te-display');
+      if (teDisp) teDisp.innerText = formatShortRp(teVal);
+
+      const sumDisp = document.getElementById('card-sum-display');
+      if (sumDisp) sumDisp.innerText = formatShortRp(sumVal);
+
+      const hdrPm = document.getElementById('hdr-pm-val');
+      if (hdrPm) hdrPm.innerText = formatRp(pmVal);
+
+      // Re-evaluate current input error
+      const customInp = document.getElementById('inp-custom-error');
+      if (customInp) evaluateCustomMisstatement(customInp.value);
+
+      // Update opinion logic
+      handleAjeToggle();
+    }
+
+    function testMisstatementPreset(val, desc) {
+      const customInp = document.getElementById('inp-custom-error');
+      if (customInp) {
+        customInp.value = val;
+        evaluateCustomMisstatement(val, desc);
+      }
+    }
+
+    function evaluateCustomMisstatement(val, labelPreset) {
+      const amount = Number(val) || 0;
+      const pmVal = materialityState.ebt * (materialityState.pmPct / 100);
+      const teVal = pmVal * (materialityState.tePct / 100);
+      const sumVal = teVal * (materialityState.sumPct / 100);
+
+      const card = document.getElementById('eval-result-card');
+      const badge = document.getElementById('eval-status-badge');
+      const title = document.getElementById('eval-title');
+      const desc = document.getElementById('eval-desc');
+      const ratio = document.getElementById('eval-ratio-text');
+      const meter = document.getElementById('eval-meter-bar');
+
+      if (!card || !badge || !title || !desc || !ratio || !meter) return;
+
+      const pctOfTe = (amount / teVal) * 100;
+      ratio.innerText = pctOfTe.toFixed(1) + '% dari TE';
+
+      const meterWidth = Math.min(100, Math.max(3, pctOfTe));
+      meter.style.width = meterWidth + '%';
+
+      if (amount <= sumVal) {
+        card.style.borderLeftColor = 'var(--secondary)';
+        badge.className = 'tag tag-positive';
+        badge.innerText = 'Trivial / Diabaikan';
+        title.innerText = 'Salah Saji Sepele (Clearly Trivial &le; SUM)';
+        meter.className = 'eval-meter-fill success';
+        desc.innerHTML = `Nominal <strong>${formatRp(amount)}</strong> berada di bawah ambang batas sepele SUM (${formatRp(sumVal)}). Sesuai SA 450, auditor dapat mengabaikan salah saji ini dan tidak wajib mengakumulasikannya ke dalam skedul salah saji kompilasi.`;
+      } else if (amount <= teVal) {
+        card.style.borderLeftColor = 'var(--warning)';
+        badge.className = 'tag tag-warning';
+        badge.innerText = 'Catat ke SUM Schedule';
+        title.innerText = 'Materialitas Sub-Segmental (SUM < Nilai &le; TE)';
+        meter.className = 'eval-meter-fill warning';
+        desc.innerHTML = `Nominal <strong>${formatRp(amount)}</strong> melampaui batas sepele SUM (${formatRp(sumVal)}), namun masih di bawah Tolerable Error (${formatRp(teVal)}). Wajib dicatat dalam <em>Summary of Unadjusted Misstatements (SUM Schedule)</em> untuk memantau akumulasi total salah saji.`;
+      } else {
+        card.style.borderLeftColor = 'var(--error)';
+        badge.className = 'tag tag-error';
+        badge.innerText = 'Wajib Proposed AJE';
+        title.innerText = 'Salah Saji Material (> Tolerable Error / TE)';
+        meter.className = 'eval-meter-fill danger';
+        desc.innerHTML = `Nominal <strong>${formatRp(amount)}</strong> MELAMPAUI Performance Materiality (${formatRp(teVal)}). Auditor <strong>WAJIB menerbitkan Usulan Jurnal Penyesuaian Audit (Proposed AJE)</strong> dan memperluas pengujian substantif atas transaksi terkait.`;
+      }
+    }
+
+    // Sampling Simulator Handlers
+    function handleSampSizeSlider(val) {
+      samplingState.n = Number(val);
+      const span = document.getElementById('samp-size-text');
+      if (span) span.innerText = 'n = ' + samplingState.n;
+      updateSamplingMetrics();
+    }
+
+    function handleSampDevSlider(val) {
+      samplingState.dev = Number(val);
+      const span = document.getElementById('samp-dev-text');
+      if (span) span.innerText = 'k = ' + samplingState.dev;
+      updateSamplingMetrics();
+    }
+
+    function handleSampTerSlider(val) {
+      samplingState.ter = Number(val);
+      const span = document.getElementById('samp-ter-text');
+      if (span) span.innerText = samplingState.ter.toFixed(1) + '%';
+      updateSamplingMetrics();
+    }
+
+    function handleSampAroSelect(val) {
+      samplingState.aro = Number(val);
+      updateSamplingMetrics();
+    }
+
+    function updateSamplingMetrics() {
+      const ser = (samplingState.dev / samplingState.n) * 100;
+      const allowance = samplingState.ter - ser;
+
+      // Approximate CUER using Poisson/Binomial factor based on ARO and deviations
+      const factor = samplingState.aro === 5 ? (3.0 + samplingState.dev * 1.35) : (2.3 + samplingState.dev * 1.25);
+      const cuer = Math.min(100, Math.max(ser, (factor / samplingState.n) * 100));
+
+      const cardN = document.getElementById('card-samp-n');
+      if (cardN) cardN.innerText = samplingState.n;
+
+      const cardTer = document.getElementById('card-samp-ter');
+      if (cardTer) cardTer.innerText = samplingState.ter.toFixed(1) + '%';
+
+      const cardSer = document.getElementById('card-samp-ser');
+      if (cardSer) cardSer.innerText = ser.toFixed(1) + '%';
+
+      const calcSer = document.getElementById('calc-ser-val');
+      if (calcSer) calcSer.innerText = ser.toFixed(1) + '%';
+
+      const calcTer = document.getElementById('calc-ter-val');
+      if (calcTer) calcTer.innerText = samplingState.ter.toFixed(1) + '%';
+
+      const calcAllowance = document.getElementById('calc-allowance-val');
+      if (calcAllowance) {
+        calcAllowance.innerText = allowance.toFixed(1) + '% ' + (allowance < 0 ? '(Defisit)' : '(Aman)');
+        calcAllowance.style.color = allowance < 0 ? 'var(--error)' : 'var(--secondary)';
+      }
+
+      const calcCuer = document.getElementById('calc-cuer-val');
+      if (calcCuer) calcCuer.innerText = '~' + cuer.toFixed(1) + '%';
+
+      const statusCard = document.getElementById('card-samp-status');
+      const decisionBox = document.getElementById('sampling-decision-box');
+
+      const isPass = (ser <= samplingState.ter) && (cuer <= samplingState.ter);
+
+      if (isPass) {
+        if (statusCard) {
+          statusCard.innerText = 'EFEKTIF (PASS)';
+          statusCard.style.color = 'var(--secondary)';
+        }
+        if (decisionBox) {
+          decisionBox.style.background = 'rgba(45,90,74,0.12)';
+          decisionBox.style.color = 'var(--secondary)';
+          decisionBox.innerHTML = `KESIMPULAN: SER (${ser.toFixed(1)}%) &le; TER (${samplingState.ter.toFixed(1)}%). Pengendalian Internal terbukti EFEKTIF. Control Risk dapat dinilai RENDAH.`;
+        }
+      } else {
+        if (statusCard) {
+          statusCard.innerText = 'GAGAL (REJECT)';
+          statusCard.style.color = 'var(--error)';
+        }
+        if (decisionBox) {
+          decisionBox.style.background = 'rgba(155,44,44,0.12)';
+          decisionBox.style.color = 'var(--error)';
+          decisionBox.innerHTML = `KESIMPULAN: SER (${ser.toFixed(1)}%) &gt; TER (${samplingState.ter.toFixed(1)}%). Pengendalian Internal GAGAL! Assessed Control Risk WAJIB dinaikkan ke level MAKSIMUM.`;
+        }
+      }
+    }
+
+    // Direction of Testing Visualizer (Bab 14 Figure 14-4)
+    function setDirectionMode(mode) {
+      directionMode = mode;
+      const btnVouch = document.getElementById('btn-vouch-mode');
+      const btnTrace = document.getElementById('btn-trace-mode');
+      const banner = document.getElementById('direction-indicator-banner');
+      const bTitle = document.getElementById('dir-banner-title');
+      const bTag = document.getElementById('dir-banner-tag');
+      const bDesc = document.getElementById('dir-banner-desc');
+
+      const stepOrder = document.getElementById('step-order');
+      const stepShip = document.getElementById('step-shipping');
+      const stepInv = document.getElementById('step-invoice');
+      const stepJrn = document.getElementById('step-journal');
+      const stepLed = document.getElementById('step-ledger');
+
+      const arr1 = document.getElementById('arrow-1');
+      const arr2 = document.getElementById('arrow-2');
+      const arr3 = document.getElementById('arrow-3');
+      const arr4 = document.getElementById('arrow-4');
+
+      if (mode === 'vouch') {
+        if (btnVouch) btnVouch.className = 'btn btn-primary btn-sm';
+        if (btnTrace) btnTrace.className = 'btn btn-secondary btn-sm';
+
+        banner.className = 'flow-indicator-banner vouch-mode';
+        bTitle.innerText = 'PENGUJIAN VOUCHING — MENGUJI ASERSI KETERJADIAN (OCCURRENCE)';
+        bTag.className = 'tag tag-error';
+        bTag.innerText = 'Mendeteksi Penjualan Fiktif';
+        bDesc.innerHTML = `<strong>Arah Pengujian:</strong> Dari Buku Besar &amp; Jurnal Penjualan &rarr; <em>Mundur ke Belakang</em> &rarr; Faktur Penjualan &rarr; Surat Jalan (Bill of Lading) &rarr; Bukti Pesanan Pelanggan.<br>
+        <strong>Tujuan Kritis:</strong> Memastikan tidak ada transaksi penjualan yang dibukukan tanpa adanya pengiriman fisik riil barang (<em>nonexistent transactions / overstatement</em>). Prosedur ini sukses membongkar <strong>Faktur Fiktif INV-8355 (Rp 680 Juta)</strong> yang tidak memiliki lampiran Bill of Lading!`;
+
+        [stepOrder, stepShip, stepInv, stepJrn, stepLed].forEach(el => {
+          if (el) {
+            el.classList.remove('highlight-trace');
+            el.classList.add('highlight-vouch');
+          }
+        });
+
+        // Show backward arrows
+        [arr1, arr2, arr3, arr4].forEach(el => {
+          if (el) el.innerHTML = '<i data-lucide="arrow-left" style="color:var(--error); width:18px; height:18px;"></i>';
+        });
+      } else {
+        if (btnVouch) btnVouch.className = 'btn btn-secondary btn-sm';
+        if (btnTrace) btnTrace.className = 'btn btn-primary btn-sm';
+
+        banner.className = 'flow-indicator-banner trace-mode';
+        bTitle.innerText = 'PENGUJIAN TRACING — MENGUJI ASERSI KELENGKAPAN (COMPLETENESS)';
+        bTag.className = 'tag tag-positive';
+        bTag.innerText = 'Mendeteksi Barang Belum Ditagih';
+        bDesc.innerHTML = `<strong>Arah Pengujian:</strong> Dari Surat Jalan (Bill of Lading Gudang) &rarr; <em>Maju ke Depan</em> &rarr; Faktur Penjualan &rarr; Jurnal Penjualan &rarr; Buku Besar.<br>
+        <strong>Tujuan Kritis:</strong> Memastikan bahwa seluruh barang yang secara fisik telah dikirim keluar gudang benar-benar telah dibuatkan faktur tagihan dan dibukukan ke dalam jurnal penjualan (mencegah <em>omitted shipments / understatement</em>).`;
+
+        [stepOrder, stepShip, stepInv, stepJrn, stepLed].forEach(el => {
+          if (el) {
+            el.classList.remove('highlight-vouch');
+            el.classList.add('highlight-trace');
+          }
+        });
+
+        // Show forward arrows
+        [arr1, arr2, arr3, arr4].forEach(el => {
+          if (el) el.innerHTML = '<i data-lucide="arrow-right" style="color:var(--secondary); width:18px; height:18px;"></i>';
+        });
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // AJE Toggles & Opinion Engine
+    function setAllAjeStatus(status) {
+      for (let i = 1; i <= 5; i++) {
+        const chk = document.getElementById('chk-aje-' + i);
+        if (chk) chk.checked = status;
+      }
+      handleAjeToggle();
+    }
+
+    function handleAjeToggle() {
+      for (let i = 1; i <= 5; i++) {
+        const chk = document.getElementById('chk-aje-' + i);
+        const txt = document.getElementById('txt-aje-' + i);
+        if (chk && txt) {
+          ajeState['aje' + i] = chk.checked;
+          txt.innerText = chk.checked ? 'Disetujui' : 'DITOLAK';
+          txt.style.color = chk.checked ? 'var(--secondary)' : 'var(--error)';
+        }
+      }
+
+      // Amounts of findings (EBT / PnL Impact)
+      const pnlAmounts = {
+        aje1: 480000000,
+        aje2: 680000000,
+        aje3: 35000000,
+        aje4: 150000000, // Reclass to other receivable, but for net AR correction: 150M
+        aje5: 700000000
+      };
+
+      const arAmounts = {
+        aje1: 532800000,
+        aje2: 754800000,
+        aje3: 38850000,
+        aje4: 150000000,
+        aje5: 700000000
+      };
+
+      let acceptedPnl = 0;
+      let rejectedPnl = 0;
+      let acceptedAr = 0;
+
+      for (let i = 1; i <= 5; i++) {
+        const key = 'aje' + i;
+        if (ajeState[key]) {
+          acceptedPnl += pnlAmounts[key];
+          acceptedAr += arAmounts[key];
+        } else {
+          rejectedPnl += pnlAmounts[key];
+        }
+      }
+
+      const initialEbt = 15000000000;
+      const finalEbt = initialEbt - acceptedPnl;
+      const initialAr = 18420000000;
+      const finalAr = initialAr - acceptedAr;
+
+      const statEbtCut = document.getElementById('stat-ebt-cut');
+      if (statEbtCut) statEbtCut.innerText = '- ' + formatRp(acceptedPnl);
+
+      const statEbtFinal = document.getElementById('stat-ebt-final');
+      if (statEbtFinal) statEbtFinal.innerText = formatRp(finalEbt);
+
+      const statArCut = document.getElementById('stat-ar-cut');
+      if (statArCut) statArCut.innerText = '- ' + formatRp(acceptedAr);
+
+      const statArFinal = document.getElementById('stat-ar-final');
+      if (statArFinal) statArFinal.innerText = formatRp(finalAr);
+
+      const unadjText = document.getElementById('unadjusted-total-text');
+      if (unadjText) {
+        unadjText.innerText = formatRp(rejectedPnl);
+        unadjText.style.color = rejectedPnl > 0 ? 'var(--error)' : 'var(--secondary)';
+      }
+
+      // Materiality thresholds
+      const pmVal = materialityState.ebt * (materialityState.pmPct / 100);
+      const teVal = pmVal * (materialityState.tePct / 100);
+
+      const meterFill = document.getElementById('opinion-meter-fill');
+      const outcomeBox = document.getElementById('opinion-outcome-box');
+      const outcomeTitle = document.getElementById('opinion-outcome-title');
+      const outcomeDesc = document.getElementById('opinion-outcome-desc');
+      const reportStamp = document.getElementById('report-stamp');
+      const adverseBlock = document.getElementById('adverse-detail-block');
+      const repParOpinion = document.getElementById('rep-par-opinion');
+      const hdrOpTag = document.getElementById('hdr-opinion-tag');
+      const hdrOpSub = document.getElementById('hdr-opinion-sub');
+
+      const meterPct = Math.min(100, (rejectedPnl / pmVal) * 100);
+      if (meterFill) {
+        meterFill.style.width = meterPct + '%';
+        meterFill.className = rejectedPnl > pmVal ? 'eval-meter-fill danger' : (rejectedPnl > 0 ? 'eval-meter-fill warning' : 'eval-meter-fill success');
+      }
+
+      if (rejectedPnl === 0) {
+        // UNMODIFIED OPINION
+        if (outcomeBox) outcomeBox.style.borderColor = 'var(--secondary)';
+        if (outcomeTitle) {
+          outcomeTitle.innerText = 'OPINI WAJAR TANPA PENGECUALIAN (UNMODIFIED OPINION)';
+          outcomeTitle.style.color = 'var(--secondary)';
+        }
+        if (outcomeDesc) {
+          outcomeDesc.innerHTML = `Seluruh Usulan Jurnal Penyesuaian Audit (Proposed AJE) telah <strong>disetujui dan dibukukan</strong> oleh manajemen. Laporan keuangan bebas dari salah saji material dan menyajikan secara wajar posisi keuangan entitas sesuai SAK/PSAK.`;
+        }
+        if (reportStamp) {
+          reportStamp.className = 'opinion-stamp-box unmodified';
+          reportStamp.innerText = 'OPINI WAJAR TANPA PENGECUALIAN';
+        }
+        if (adverseBlock) adverseBlock.style.display = 'none';
+        if (repParOpinion) {
+          repParOpinion.innerHTML = `Menurut opini kami, laporan keuangan terlampir menyajikan secara wajar, dalam semua hal yang material, posisi keuangan PT Perkasa Tekno Utama tanggal 31 Desember 2023, serta kinerja keuangan dan arus kasnya untuk tahun yang berakhir pada tanggal tersebut, sesuai dengan Standar Akuntansi Keuangan di Indonesia.`;
+        }
+        if (hdrOpTag) {
+          hdrOpTag.innerText = 'Opini Wajar Tanpa Pengecualian';
+          hdrOpTag.style.color = '#8be0a4';
+        }
+        if (hdrOpSub) hdrOpSub.innerText = 'Seluruh 5 AJE Disetujui Klien';
+      } else if (rejectedPnl <= pmVal) {
+        // QUALIFIED OPINION (Material but not pervasive)
+        if (outcomeBox) outcomeBox.style.borderColor = 'var(--warning)';
+        if (outcomeTitle) {
+          outcomeTitle.innerText = 'OPINI WAJAR DENGAN PENGECUALIAN (QUALIFIED OPINION)';
+          outcomeTitle.style.color = 'var(--warning)';
+        }
+        if (outcomeDesc) {
+          outcomeDesc.innerHTML = `Manajemen menolak sebagian AJE dengan total salah saji tak terkoreksi sebesar <strong>${formatRp(rejectedPnl)}</strong>. Nilai ini melampaui TE namun masih di bawah batas Planning Materiality (${formatRp(pmVal)}). Efek salah saji bersifat material namun tidak pervasif.`;
+        }
+        if (reportStamp) {
+          reportStamp.className = 'opinion-stamp-box qualified';
+          reportStamp.innerText = 'OPINI WAJAR DENGAN PENGECUALIAN';
+        }
+        if (adverseBlock) {
+          adverseBlock.style.display = 'block';
+          adverseBlock.style.borderColor = 'var(--warning)';
+          const advText = document.getElementById('adverse-detail-text');
+          if (advText) {
+            advText.innerHTML = `Terdapat salah saji tak terkoreksi sebesar <strong>${formatRp(rejectedPnl)}</strong> akibat penolakan sebagian jurnal penyesuaian audit. Kecuali untuk dampak dari hal tersebut, laporan keuangan disajikan secara wajar sesuai SAK.`;
+          }
+        }
+        if (repParOpinion) {
+          repParOpinion.innerHTML = `Menurut opini kami, <strong>kecuali untuk dampak hal yang dijelaskan dalam paragraf Basis untuk Opini Wajar dengan Pengecualian</strong>, laporan keuangan terlampir menyajikan secara wajar, dalam semua hal yang material, posisi keuangan PT Perkasa Tekno Utama tanggal 31 Desember 2023.`;
+        }
+        if (hdrOpTag) {
+          hdrOpTag.innerText = 'Opini Wajar Dgn Pengecualian';
+          hdrOpTag.style.color = '#ffd166';
+        }
+        if (hdrOpSub) hdrOpSub.innerText = 'Salah saji tak terkoreksi ' + formatShortRp(rejectedPnl);
+      } else {
+        // ADVERSE OPINION (Material and Pervasive)
+        if (outcomeBox) outcomeBox.style.borderColor = 'var(--error)';
+        if (outcomeTitle) {
+          outcomeTitle.innerText = 'OPINI TIDAK WAJAR (ADVERSE OPINION — SA 705)';
+          outcomeTitle.style.color = 'var(--error)';
+        }
+        if (outcomeDesc) {
+          outcomeDesc.innerHTML = `Manajemen menolak AJE material dengan total salah saji tak terkoreksi sebesar <strong>${formatRp(rejectedPnl)}</strong> yang <strong>JAUH MELAMPAUI Planning Materiality (${formatRp(pmVal)})</strong>. Salah saji ini mendistorsi pos pendapatan, laba bersih, piutang usaha, dan ekuitas secara mendasar (pervasif). Auditor <strong>WAJIB menerbitkan OPINI TIDAK WAJAR</strong>.`;
+        }
+        if (reportStamp) {
+          reportStamp.className = 'opinion-stamp-box';
+          reportStamp.innerText = 'OPINI TIDAK WAJAR (ADVERSE OPINION)';
+        }
+        if (adverseBlock) {
+          adverseBlock.style.display = 'block';
+          adverseBlock.style.borderColor = 'var(--error)';
+          const advText = document.getElementById('adverse-detail-text');
+          if (advText) {
+            advText.innerHTML = `Sebagaimana dijelaskan pada temuan audit, laporan keuangan mengandung salah saji material tak terkoreksi sebesar <strong>${formatRp(rejectedPnl)}</strong> yang mencakup pengakuan pendapatan fiktif, premature cutoff, dan selisih buku besar. Karena signifikansi hal tersebut, laporan keuangan TIDAK menyajikan secara wajar posisi keuangan entitas.`;
+          }
+        }
+        if (repParOpinion) {
+          repParOpinion.innerHTML = `Menurut opini kami, <strong>karena signifikansi hal yang dijelaskan dalam paragraf Basis untuk Opini Tidak Wajar</strong>, laporan keuangan terlampir <strong>TIDAK MENYAJIKAN SECARA WAJAR</strong> posisi keuangan PT Perkasa Tekno Utama tanggal 31 Desember 2023, serta kinerja keuangan dan arus kasnya untuk tahun yang berakhir pada tanggal tersebut, sesuai dengan Standar Akuntansi Keuangan di Indonesia.`;
+        }
+        if (hdrOpTag) {
+          hdrOpTag.innerText = 'OPINI TIDAK WAJAR (ADVERSE)';
+          hdrOpTag.style.color = '#ff8585';
+        }
+        if (hdrOpSub) hdrOpSub.innerText = 'Salah saji ' + formatShortRp(rejectedPnl) + ' > PM ' + formatShortRp(pmVal);
+      }
+    }
+
+    function scrollToReportDraft() {
+      const el = document.getElementById('formal-report-draft');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Modal Drawer functions
+    function openExplorationModal(type) {
+      const modal = document.getElementById('generic-modal');
+      const body = document.getElementById('modal-body-content');
+      if (!modal || !body) return;
+
+      if (type === 'anatomy') {
+        body.innerHTML = `
+          <h3 style="font-family:var(--font-headline); font-size:1.3rem; margin-top:0; color:var(--primary); border-bottom:2px solid var(--outline); padding-bottom:8px;">
+            Anatomi Kertas Kerja Pemeriksaan (KKP): 6 Elemen Wajib
+          </h3>
+          <div style="font-size:0.88rem; line-height:1.6; color:var(--on-surface);">
+            <p>Berdasarkan standar dokumentasi audit SPAP &amp; Arens Chapter 7, setiap kertas kerja pemeriksaan yang sah wajib memiliki komponen anatomis berikut:</p>
+            <ol style="padding-left:1.2rem; display:flex; flex-direction:column; gap:8px;">
+              <li><strong>Header KKP &amp; Indeksasi Unik:</strong> Nama kantor audit (KAP), nama klien, periode tahun buku, judul schedule akun, serta kode indeks alfanumerik unik (misalnya C.100 untuk Lead Schedule Penjualan).</li>
+              <li><strong>Tujuan Audit Spesifik (Audit Objectives):</strong> Pernyataan eksplisit mengenai asersi manajemen apa yang sedang diuji (keterjadian, kelengkapan, keakuratan, pisah batas, atau penilaian).</li>
+              <li><strong>Ruang Lingkup &amp; Batas Materialitas:</strong> Dokumentasi ambang batas Performance Materiality (TE) dan Summary of Unadjusted Misstatement (SUM) yang menjadi panduan evaluasi selisih.</li>
+              <li><strong>Prosedur &amp; Metodologi Pengujian:</strong> Rincian prosedur audit substantif atau pengujian pengendalian (TOC) yang dilakukan, termasuk metode sampling (acak, sistematis, atau MUS).</li>
+              <li><strong>Legenda Simbol Pemeriksaan (Tick Marks):</strong> Tanda visual standar (tb, py, x, @, c, v, t) yang membuktikan keabsahan kalkulasi dan rekonsiliasi data.</li>
+              <li><strong>Simpulan Audit &amp; Tanda Tangan:</strong> Pernyataan kesimpulan atas kewajaran saldo, identitas penyusun (<em>prepared by</em>) beserta tanggal, dan reviu pengawasan oleh partner (<em>reviewed by</em>).</li>
+            </ol>
+          </div>
+        `;
+      } else if (type === 'sampling-table') {
+        body.innerHTML = `
+          <h3 style="font-family:var(--font-headline); font-size:1.3rem; margin-top:0; color:var(--primary); border-bottom:2px solid var(--outline); padding-bottom:8px;">
+            9 Atribut Pengujian Penjualan (Arens Bab 15 &bull; Hillsburg Hardware)
+          </h3>
+          <div style="font-size:0.84rem; line-height:1.6; color:var(--on-surface);">
+            <p>Rincian atribut pengendalian internal standar pada pengujian transaksi penjualan kredit:</p>
+            <table class="audit-table" style="font-size:0.78rem;">
+              <thead>
+                <tr><th>No</th><th>Atribut Pengendalian yang Diuji</th><th>TER</th><th>Sampel</th><th>Exceptions</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Eksistensi nomor faktur tercatat dalam jurnal penjualan</td><td>4%</td><td>75</td><td>0</td></tr>
+                <tr><td>2</td><td>Kesesuaian data basis data dengan entri jurnal penjualan</td><td>5%</td><td>100</td><td>2</td></tr>
+                <tr><td>3</td><td>Jumlah pada fisik faktur cocok dengan jurnal penjualan</td><td>5%</td><td>100</td><td>0</td></tr>
+                <tr><td>4</td><td>Bukti verifikasi independen atas harga, ekstensi, dan penjumlahan</td><td>5%</td><td>100</td><td>10 (GAGAL)</td></tr>
+                <tr><td>5</td><td>Kuantitas pada Surat Jalan (BL) cocok dengan faktur penjualan</td><td>5%</td><td>100</td><td>4</td></tr>
+                <tr><td>6</td><td>Kuantitas pada Sales Order cocok dengan faktur</td><td>7%</td><td>65</td><td>1</td></tr>
+                <tr><td>7</td><td>Kuantitas pada Pesanan Pembeli cocok dengan faktur</td><td>9%</td><td>50</td><td>0</td></tr>
+                <tr><td>8</td><td>Otorisasi kredit telah disetujui sebelum pengiriman</td><td>9%</td><td>50</td><td>10 (GAGAL)</td></tr>
+                <tr><td>9</td><td>Paket dokumen lengkap (Faktur, BL, SO, PO Pelanggan)</td><td>7%</td><td>65</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (type === 'matrix-guide') {
+        body.innerHTML = `
+          <h3 style="font-family:var(--font-headline); font-size:1.3rem; margin-top:0; color:var(--primary); border-bottom:2px solid var(--outline); padding-bottom:8px;">
+            Metodologi 4-Langkah Perancangan Uji Transaksi (Arens Bab 13)
+          </h3>
+          <div style="font-size:0.88rem; line-height:1.6; color:var(--on-surface);">
+            <p>Arens Gambar 13-6 merumuskan proses 4-langkah sistematis:</p>
+            <ol style="padding-left:1.2rem; display:flex; flex-direction:column; gap:8px;">
+              <li><strong>Langkah 1:</strong> Terapkan 7 Transaction-Related Audit Objectives pada kelas transaksi yang diuji (Penjualan, Penerimaan Kas, Retur).</li>
+              <li><strong>Langkah 2:</strong> Identifikasi pengendalian internal kunci (Key Controls) dan tetapkan taksiran awal risiko pengendalian (Assessed Control Risk).</li>
+              <li><strong>Langkah 3:</strong> Rancang Pengujian Pengendalian (Tests of Controls &bull; TOC) untuk menguji efektivitas operasi pengendalian yang hendak diandalkan.</li>
+              <li><strong>Langkah 4:</strong> Rancang Pengujian Substantif atas Transaksi (STOT) untuk mendeteksi potensi salah saji moneter berdasarkan hasil pengujian pengendalian.</li>
+            </ol>
+          </div>
+        `;
+      }
+
+      modal.classList.add('active');
+    }
+
+    function closeModalDirect() {
+      const modal = document.getElementById('generic-modal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function closeExplorationModal(event) {
+      if (event.target.id === 'generic-modal') {
+        closeModalDirect();
+      }
+    }
+
+    function filterAnomalies(type) {
+      // Convenience wrapper
+      switchMainTab('tab-anomalies');
+    }
+
+    // Defensive initialization on DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      updateMaterialityCalculations();
+      updateSamplingMetrics();
+      setDirectionMode('vouch');
+      handleAjeToggle();
+    });
+  </script>
+</body>
+</html>
